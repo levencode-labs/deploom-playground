@@ -67,8 +67,16 @@
     }
   }
 
-  async function readJson(body, archive, signal) {
+  async function readJson(body, archive, signal, remainingBytes) {
     const input=body.getReader();
+    const readInput=async()=>{
+      const chunk=await input.read();
+      if(remainingBytes!==null) {
+        remainingBytes-=chunk.value?.byteLength ?? 0;
+        if(remainingBytes<0 || chunk.done && remainingBytes!==0)throw sizeError();
+      }
+      return chunk;
+    };
     let reader=input;
     const stop=()=>{cancel(reader);if(reader!==input)cancel(input);};
     signal.addEventListener('abort',stop,{once:true});
@@ -78,7 +86,7 @@
       if(archive) {
         // A .gz URL can be delivered as a raw gzip file or decoded by fetch.
         while(length<2) {
-          const {done,value}=await input.read();
+          const {done,value}=await readInput();
           signal.throwIfAborted();
           if(done)break;
           if(value.byteLength){prefix.push(value);length+=value.byteLength;}
@@ -88,7 +96,7 @@
           let bytes=0;
           const compressed=new ReadableStream({
             async pull(controller) {
-              const {done,value}=prefix.length?{value:prefix.shift()}:await input.read();
+              const {done,value}=prefix.length?{value:prefix.shift()}:await readInput();
               signal.throwIfAborted();
               if(done){controller.close();return;}
               bytes+=value.byteLength;
@@ -103,7 +111,9 @@
       const decoder=new TextDecoder('utf-8',{fatal:true});
       let bytes=0, json='';
       while(true) {
-        const {done,value}=prefix.length && reader===input?{value:prefix.shift()}:await reader.read();
+        const {done,value}=reader===input
+          ? prefix.length?{value:prefix.shift()}:await readInput()
+          : await reader.read();
         signal.throwIfAborted();
         if(done)break;
         bytes+=value.byteLength;
@@ -123,8 +133,11 @@
     const published=target===publicCatalog;
     const options={method:'GET',mode:published?'cors':'same-origin',credentials:published?'omit':'same-origin',
       redirect:'error',referrerPolicy:'no-referrer',cache:'no-cache',signal};
+    const ranged=archive && !published;
+    // Fetch requests identity encoding with Range. Servers may return the entire archive as 200.
+    if(ranged)options.headers={Range:`bytes=0-${maxArchiveBytes-1}`};
     const response=await fetch(target,options);
-    if(signal.aborted || !response.ok || !response.body) {
+    if(signal.aborted || ![200,206].includes(response.status) || !response.body) {
       cancel(response.body);
       signal.throwIfAborted();
       if(!archive && response.status===404)return null;
@@ -140,7 +153,18 @@
       cancel(response.body);
       throw sizeError();
     }
-    const index=await readJson(response.body,archive,signal);
+    let rangeBytes=null;
+    if(response.status===206) {
+      const range=response.headers.get('content-range')?.match(/^bytes 0-(\d+)\/(\d+)$/i);
+      const total=Number(range?.[2]);
+      if(!ranged || needsEncodedLength || !total || total>maxArchiveBytes || Number(range[1])!==total-1 ||
+        length!==null && (!/^\d+$/.test(length) || transferred!==total)) {
+        cancel(response.body);
+        throw Error('HOSTED_SNAPSHOT');
+      }
+      rangeBytes=total;
+    }
+    const index=await readJson(response.body,archive,signal,rangeBytes);
     if(performance.now()>=deadline)throw timeoutError();
     if(!object(index) || index.schema!==1 || index.source!=='OSV' || index.coverage!=='npm-ecosystem' ||
       index.ecosystem!=='npm' || !seconds(index.published) || !seconds(index.expires) ||

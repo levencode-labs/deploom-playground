@@ -133,6 +133,7 @@ test('the packed hosted export is a fixed same-origin fallback for a missing pla
   const paths=['audit-data/osv-npm-v1.json','audit-data/osv-npm-v1.json.gz'];
   assert.deepEqual(calls.map(({url})=>url),paths.concat(paths));
   assert.ok(calls.every(({options})=>options.mode==='same-origin' && options.redirect==='error' && options.body===undefined));
+  assert.deepEqual(calls.map(({options})=>options.headers?.Range),[undefined,'bytes=0-16777215',undefined,'bytes=0-16777215']);
 });
 
 test('a truncated compressed snapshot does not provide a trusted index',async()=>{
@@ -173,6 +174,7 @@ test('the tree loads the configured fixed source without sending project informa
     assert.equal(opts.credentials,source===archive?'omit':'same-origin');
     assert.equal(opts.mode,source===archive?'cors':'same-origin');
     assert.equal(opts.referrerPolicy,'no-referrer');assert.equal(opts.redirect,'error');assert.equal(opts.body,undefined);
+    assert.equal(opts.headers?.Range,source===packed?'bytes=0-16777215':undefined);
     await ctx.LabHostedAudit.load();
     assert.equal(requests.at(-1).url,plain);
   }
@@ -297,6 +299,47 @@ test('an official CORS response needs visible identity encoding or a bounded tra
     assert.equal(result.packages.pkg[0].id,accepted?'PRIMARY':'FALLBACK');
     assert.deepEqual(calls,accepted?[archived]:[archived,local]);
   }
+});
+
+test('the Sites archive requests bounded identity transfer with the public fallback offline',async()=>{
+  const local='audit-data/osv-npm-v1.json.gz';
+  const packed=require('node:zlib').gzipSync(JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]})));
+  const location=new URL('https://deploom-migration-lab.beamyhorse.chatgpt.site/tree.html');
+  for(const [status, headers] of [
+    [200,{}],[206,{'content-range':'bytes 0-'+(packed.byteLength-1)+'/'+packed.byteLength}],
+  ]) {
+    const calls=[];
+    const api=context((url,options)=>{
+      calls.push(url);
+      if(url!==local)throw Error('offline');
+      // Simulate a server adding an outer gzip coding only on an ordinary request.
+      if(options.headers?.Range!=='bytes=0-16777215')return new Response(packed,{headers:{'content-encoding':'gzip'}});
+      return new Response(packed,{status,headers});
+    },{location});
+    assert.equal((await api.load(undefined,{publicTree:true})).fresh,true);
+    assert.deepEqual(calls,[local]);
+  }
+});
+
+test('only a complete identity range can provide a hosted snapshot',async()=>{
+  const packed=require('node:zlib').gzipSync(JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]})));
+  const size=packed.byteLength, complete='bytes 0-'+(size-1)+'/'+size;
+  for(const headers of [
+    {},
+    {'content-range':'bytes 1-'+(size-1)+'/'+size},
+    {'content-range':'bytes 0-'+(size-2)+'/'+size},
+    {'content-range':'bytes 0-'+(size-1)+'/*'},
+    {'content-range':'bytes 0-16777216/16777217'},
+    {'content-range':'bytes 0-'+size+'/'+(size+1)},
+    {'content-range':'bytes 0-'+(size-2)+'/'+(size-1)},
+    {'content-range':complete,'content-length':String(size-1)},
+    {'content-range':complete,'content-encoding':'gzip','content-length':String(size)},
+  ]) {
+    const api=context(url=>url.endsWith('.gz')?new Response(packed,{status:206,headers}):new Response(null,{status:404}));
+    await assert.rejects(api.load(),/HOSTED_SNAPSHOT/);
+  }
+  const unsolicited=context(()=>new Response(packed,{status:206,headers:{'content-range':complete}}));
+  await assert.rejects(unsolicited.load(),/HOSTED_SNAPSHOT/);
 });
 
 test('snapshot size limits apply before parsing and also without a content length',async()=>{

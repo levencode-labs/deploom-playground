@@ -34,6 +34,9 @@ jobs:
           mapfile -d '' -t tests < <(git ls-files -z -- ':(glob)tests/**/*.test.js')
           test "${#tests[@]}" -gt 0
           node --test "${tests[@]}"
+      - name: Check archive transport in Chromium
+        if: runner.os == 'Linux'
+        run: node --test tests/hosted-audit.browser.cjs
 
   gate:
     name: Playground regression gate
