@@ -190,7 +190,10 @@
       const id=++nextId;
       let stop;
       return new Promise((resolve,reject)=>{
-        stop=()=>reject(signal.reason);
+        stop=()=>{
+          reject(signal.reason);
+          if(data.inputs && !failure)worker.postMessage({cancel:id});
+        };
         signal?.addEventListener('abort',stop,{once:true});
         pending.set(id,{resolve,reject});
         worker.postMessage({...data,id},transfer);
@@ -281,7 +284,10 @@
   }
 
   function trust(index) {
-    Object.defineProperty(index,'fresh',{get:()=>index.published<=now() && now()<index.expires});
+    Object.defineProperties(index,{
+      fresh:{get:()=>index.published<=now() && now()<index.expires},
+      available:{get:()=>!workers.get(index)?.failed()},
+    });
     known.add(index);
     return index;
   }
@@ -370,9 +376,13 @@
 
   function check(index,rows,records,signal) {
     if(!known.has(index))throw Error('HOSTED_SNAPSHOT');
-    const {t}=Lab;
+    signal?.throwIfAborted();
+    for(const _ of checkRows(index,rows,records,Lab.t))signal?.throwIfAborted();
+  }
+
+  function* checkRows(index,rows,records,t) {
     for(const row of rows) {
-      signal?.throwIfAborted();
+      yield;
       row.ids=[];row.state='unknown';row.lookedUp=false;delete row.reason;
       if(row.localOnly || typeof row.name!=='string' || !row.name || typeof row.version!=='string' || !treeSemver.valid(row.version)) {
         row.reason=t('Нужны имя и точная версия пакета npm.','An npm package name and exact registry version are required.');continue;
@@ -380,6 +390,7 @@
       const entries=Object.hasOwn(index.packages,row.name)?index.packages[row.name]:[];
       const matched=new Set(), unresolved=new Set();
       for(const entry of entries) {
+        yield;
         if(!object(entry) || typeof entry.id!=='string' || !/^[a-zA-Z0-9][a-zA-Z0-9.:_-]{0,159}$/.test(entry.id)) {
           unresolved.add(null);continue;
         }
@@ -406,20 +417,35 @@
     self.window=self;
     importScripts('vendor/semver.js','severity.js');
     let snapshot;
-    self.onmessage=async({data:{id,body,archive,rangeBytes,inputs,english}})=>{
+    const operations=new Map();
+    self.onmessage=async({data:{id,body,archive,rangeBytes,inputs,english,cancel}})=>{
+      if(cancel) {
+        operations.get(cancel)?.abort();
+        return;
+      }
       try {
         let result;
         if(body) {
           snapshot=trust(validate(await readJson(body,archive,new AbortController().signal,rangeBytes),now()));
           result={published:snapshot.published,expires:snapshot.expires};
         } else if(inputs) {
-          self.Lab={t:(ru,en)=>english?en:ru};
+          if(!snapshot)throw Error('HOSTED_SNAPSHOT');
+          const controller=new AbortController();
+          operations.set(id,controller);
           const records=new Map();
-          check(snapshot,inputs,records);
+          const translate=(ru,en)=>english ? en : ru;
+          let sliceEnd=performance.now()+8;
+          for(const _ of checkRows(snapshot,inputs,records,translate)) {
+            if(performance.now()<sliceEnd)continue;
+            await new Promise(resolve=>setTimeout(resolve,0));
+            if(controller.signal.aborted)return;
+            sliceEnd=performance.now()+8;
+          }
           result={checked:inputs.map(({state,lookedUp,reason,ids})=>({state,lookedUp,reason,ids})),findings:[...records]};
         }
         self.postMessage({id,result});
       } catch(error) {self.postMessage({id,error:error.message || 'HOSTED_SNAPSHOT'});}
+      finally {operations.delete(id);}
     };
   } else {
     window.LabHostedAudit={load,check:(index,...args)=>workers.has(index)?checkAsync(index,...args):check(index,...args)};

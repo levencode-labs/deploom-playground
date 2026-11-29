@@ -29,7 +29,15 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
     if(!path){res.writeHead(200,{'Content-Type':'text/html'}).end(html);return;}
     if(scriptBytes.has(path)) {
       if(scenario==='blocked' && req.headers['sec-fetch-dest']==='worker') {res.writeHead(404).end();return;}
-      res.writeHead(200,{'Content-Type':'application/javascript'}).end(scriptBytes.get(path));
+      res.writeHead(200,{'Content-Type':'application/javascript'});
+      if(scenario==='scheduler' && path==='hosted-audit.js' && req.headers['sec-fetch-dest']==='worker') {
+        res.write("'use strict'; const schedule=self.setTimeout; let resume; "+
+          "self.setTimeout=(fn,delay)=>{ self.postMessage({checkpoint:true}); "+
+          "if(resume)return schedule(fn,delay); resume=()=>schedule(()=>{fn(); "+
+          "schedule(()=>self.postMessage({settled:true}),0);},delay); }; "+
+          "self.addEventListener('message',({data})=>{if(data.cancel)resume?.();});\n");
+      }
+      res.end(scriptBytes.get(path));
       return;
     }
     if(!['audit-data/osv-npm-v1.json','audit-data/osv-npm-v1.json.gz'].includes(path)) {
@@ -63,7 +71,17 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
   await page.addInitScript(()=>{
     window.transfers=0;
     window.terminations=0;
+    window.checkpoints=0;
+    window.replies=[];
     window.Worker=class extends Worker {
+      constructor(...args) {
+        super(...args);
+        this.addEventListener('message',({data})=>{
+          if(data.checkpoint)window.checkpoints++;
+          if(data.settled)window.settled=true;
+          if(data.result?.checked)window.replies.push(data.result.checked.length);
+        });
+      }
       postMessage(message,...args) {
         super.postMessage(message,...args);
         if(message.body)window.transfers++;
@@ -113,6 +131,26 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
   await page.goto(origin+'/raw/');
   assert.deepEqual(await check(),{fresh:true,sameIndex:true,states:['found','empty','unknown'],ids:['WORKER-POSITIVE'],cancelled:true,transfers:1});
 
+  await page.goto(origin+'/scheduler/');
+  await page.evaluate(async()=>{
+    window.index=await LabHostedAudit.load();
+    window.stop=new AbortController();
+    const rows=Array.from({length:30000},()=>({name:'pkg',version:'1.0.0',publicOrigin:true}));
+    window.longCheck=LabHostedAudit.check(window.index,rows,new Map(),window.stop.signal)
+      .then(()=>false,error=>error.name==='AbortError' && rows.every(row=>row.state===undefined));
+  });
+  await page.waitForFunction(()=>window.checkpoints>0);
+  assert.deepEqual(await page.evaluate(async()=>{
+    window.stop.abort();
+    const short=[{name:'pkg',version:'1.0.0',publicOrigin:true}];
+    const records=new Map();
+    await LabHostedAudit.check(window.index,short,records);
+    return {cancelled:await window.longCheck,short:short[0].state,records:[...records.keys()],replies:window.replies};
+  }),{cancelled:true,short:'found',records:['WORKER-POSITIVE'],replies:[1]});
+  await page.waitForFunction(()=>window.settled);
+  assert.equal(await page.evaluate(()=>window.checkpoints),1);
+  assert.equal(await page.evaluate(()=>window.terminations),0);
+
   await page.goto(origin+'/invalid/');
   assert.deepEqual(await page.evaluate(async()=>{
     const error=await LabHostedAudit.load().then(()=>null,error=>error.message);
@@ -121,7 +159,7 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
 
   await page.goto(origin+'/blocked/');
   assert.deepEqual(await check(),{fresh:true,sameIndex:true,states:['found','empty','unknown'],ids:['WORKER-POSITIVE'],cancelled:false,transfers:0});
-  for(const [scenario,count] of [['aborted',4],['raw',2],['invalid',2],['blocked',2]]) {
+  for(const [scenario,count] of [['aborted',4],['raw',2],['scheduler',2],['invalid',2],['blocked',2]]) {
     assert.equal(requests.filter(([key])=>key===scenario).length,count);
   }
   assert.ok(requests.every(([,path,method,range])=>method==='GET' &&

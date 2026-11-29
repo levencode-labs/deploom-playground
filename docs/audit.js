@@ -138,7 +138,7 @@
     const done=n=>{if(active===ctrl){progress.value+=n;$('audit-status').textContent=t('Обработано ','Processed ')+progress.value+' / '+progress.max;}};
     const records=new Map(), gen=generation;
     const issues=[];
-    let dateError, advisoryError, detailError;
+    let dateError, advisoryError, detailError, hostedIndex;
     if(mode==='snapshot') {
       $('audit-status').textContent=t('Читаем снимок OSV и каталог выпусков…','Reading the OSV snapshot and release catalog…');
       const securityCheck=LabHostedAudit.load(signal).then(async index=>{
@@ -147,12 +147,9 @@
       });
       const [security,catalog]=await Promise.allSettled([securityCheck,LabRegistry.releases(signal)]);
       if(active!==ctrl || gen!==generation)return;
+      if(security.status==='fulfilled')hostedIndex=security.value;
       if(!signal.aborted) {
-        if(security.status==='fulfilled') {
-          const index=security.value;
-          const date=new Date(index.published*1000).toISOString().slice(0,10);
-          issues.push((index.fresh?t('Снимок OSV от ','OSV snapshot dated '):t('Срок действия снимка OSV истёк. Дата снимка — ','The OSV snapshot expired. Snapshot date: '))+date+'.');
-        } else {
+        if(security.status==='rejected') {
           const reason=t('Не удалось загрузить снимок OSV с этой страницы.','The OSV snapshot could not be loaded from this site.');
           issues.push(reason);for(const row of rows)row.reason=reason;
         }
@@ -205,6 +202,15 @@
       },signal);
     }
     if(active!==ctrl || gen!==generation)return;
+    if(hostedIndex) {
+      const fresh=hostedIndex.fresh;
+      const date=new Date(hostedIndex.published*1000).toISOString().slice(0,10);
+      if(!fresh) for(const row of rows) {
+        if(row.lookedUp)row.reason=t('Срок действия снимка OSV истёк.','The OSV snapshot has expired.');
+        row.lookedUp=false;row.state='unknown';
+      }
+      issues.unshift((fresh?t('Снимок OSV от ','OSV snapshot dated '):t('Срок действия снимка OSV истёк. Дата снимка — ','The OSV snapshot expired. Snapshot date: '))+date+'.');
+    }
     findings=records;active=null;$('result-details').hidden=false;$('run-audit').disabled=false;progress.hidden=true;$('stop-audit').hidden=true;
     const missingDetails=[...records.values()].filter(item=>item.detailsUnavailable).length;
     if(missingDetails)issues.push(t('Не удалось загрузить карточки OSV: ','OSV advisory details unavailable: ')+missingDetails+'.');
