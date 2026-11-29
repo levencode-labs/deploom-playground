@@ -102,12 +102,15 @@ test('a bounded refresh retains stale high findings and provenance, then retries
     t.mock.timers.setTime(now*1000);
     let phase='fresh';
     const data=index({expires:now+500});
-    const f=fixture(data,{Date,performance:{now:()=>Date.now()},location:new URL(address),fetch(){
+    const f=fixture(data,{Date,performance:{now:()=>Date.now()},location:new URL(address),fetch(url){
       if(phase==='pending')return new Promise(()=>{});
       const body=phase==='recovered'
         ? index({published:now+500,expires:now+1300,packages:{'nth-check':[advisory('NEW-HIGH')]}})
         : data;
-      return new Response(JSON.stringify(body));
+      const json=JSON.stringify(body);
+      if(url!==raw)return new Response(json);
+      const gzip=require('node:zlib').gzipSync(json);
+      return new Response(gzip,{headers:{'content-length':String(gzip.byteLength)}});
     }});
     const key='node_modules/nth-check';
     const map=f.forLock(npm({[key]:tarball('1.0.2')}));

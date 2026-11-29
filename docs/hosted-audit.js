@@ -130,10 +130,13 @@
       if(!archive && response.status===404)return null;
       throw Error('HOSTED_SNAPSHOT');
     }
-    // Fetch exposes the decoded body and may still report its encoded Content-Length.
-    const encoding=response.headers.get('content-encoding');
-    const limit=encoding && encoding!=='identity'?maxArchiveBytes:maxJsonBytes;
-    if(Number(response.headers.get('content-length'))>limit) {
+    // Fetch decodes HTTP encodings, and CORS can hide Content-Encoding.
+    const encoding=response.headers.get('content-encoding')?.toLowerCase();
+    const length=response.headers.get('content-length');
+    const needsEncodedLength=encoding ? encoding!=='identity' : published;
+    const transferred=Number(length);
+    const limit=needsEncodedLength?maxArchiveBytes:maxJsonBytes;
+    if(transferred>limit || needsEncodedLength && (!/^\d+$/.test(length) || transferred<=0)) {
       cancel(response.body);
       throw sizeError();
     }

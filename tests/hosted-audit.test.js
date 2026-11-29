@@ -161,7 +161,9 @@ test('the tree loads the configured fixed source without sending project informa
     const requests=[];
     const ctx=vm.createContext({...browser,setTimeout,clearTimeout,location:new URL(page+'?private=project'),fetch:async(url,opts)=>{
       requests.push({url,opts});
-      return new Response(url.endsWith('.gz') ? require('node:zlib').gzipSync(JSON.stringify(data)) : JSON.stringify(data));
+      if(!url.endsWith('.gz'))return new Response(JSON.stringify(data));
+      const gzip=require('node:zlib').gzipSync(JSON.stringify(data));
+      return new Response(gzip,url===archive?{headers:{'content-length':String(gzip.byteLength)}}:{});
     }});
     ctx.window=ctx;vm.runInContext(code,ctx);
     const tree=await ctx.LabHostedAudit.load(undefined,{publicTree:true});
@@ -187,7 +189,10 @@ test('the official tree uses a fresh alternate or retains stale dated findings i
         calls.push({url,options});
         const payload=url.startsWith('https://')?second:first;
         if(!payload)throw TypeError('offline');
-        return new Response(JSON.stringify(payload));
+        const json=JSON.stringify(payload);
+        if(!url.startsWith('https://'))return new Response(json);
+        const gzip=require('node:zlib').gzipSync(json);
+        return new Response(gzip,{headers:{'content-length':String(gzip.byteLength)}});
       }});
     ctx.window=ctx;vm.runInContext(code,ctx);
     const loading=ctx.LabHostedAudit.load(undefined,{publicTree:true});
@@ -250,6 +255,48 @@ test('a stalled hosted archive body is cancelled and caller abort stops all fall
   await assert.rejects(aborting,{name:'AbortError'});
   assert.equal(calls.length,3);
   assert.equal(calls[2].signal.aborted,true);
+});
+
+test('browser-decoded responses require a valid encoded Content-Length',async()=>{
+  const data=JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]}));
+  const goodLength=require('node:zlib').gzipSync(data).byteLength;
+  for(const target of ['audit-data/osv-npm-v1.json','audit-data/osv-npm-v1.json.gz']) {
+    for(const length of [null,'invalid','1.5','0',String(17*1024*1024),String(goodLength)]) {
+      const headers={'content-encoding':'gzip'};
+      if(length!==null)headers['content-length']=length;
+      const api=context(url=>url===target?new Response(data,{headers}):new Response(null,{status:404}));
+      if(length===String(goodLength))assert.equal((await api.load()).fresh,true);
+      else await assert.rejects(api.load(),/HOSTED_SNAPSHOT_SIZE/);
+    }
+  }
+});
+
+test('an official CORS response needs visible identity encoding or a bounded transfer length',async()=>{
+  const archived='https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz';
+  const local='audit-data/osv-npm-v1.json.gz';
+  const data=id=>JSON.stringify(snapshot({pkg:[advisory(id,[{introduced:'0'}])]}));
+  const text=data('PRIMARY'), gzip=require('node:zlib').gzipSync(text);
+  for(const [body, length, encoding, accepted] of [
+    [gzip,String(gzip.byteLength),null,true],
+    [gzip,null,'identity',true],
+    [text,String(gzip.byteLength),null,true],
+    [gzip,null,null,false],
+    [text,null,null,false],
+    [text,'1e3',null,false],
+  ]) {
+    const calls=[];
+    const api=context(url=>{
+      calls.push(url);
+      if(url===local)return new Response(data('FALLBACK'));
+      const headers={};
+      if(length!==null)headers['content-length']=length;
+      if(encoding!==null)headers['content-encoding']=encoding;
+      return new Response(body,{headers});
+    },{location:new URL('https://levencode-labs.github.io/deploom-playground/tree.html')});
+    const result=await api.load(undefined,{publicTree:true});
+    assert.equal(result.packages.pkg[0].id,accepted?'PRIMARY':'FALLBACK');
+    assert.deepEqual(calls,accepted?[archived]:[archived,local]);
+  }
 });
 
 test('snapshot size limits apply before parsing and also without a content length',async()=>{
