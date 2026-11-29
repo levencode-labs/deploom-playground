@@ -2,21 +2,20 @@
 (() => {
   const t = (ru,en) => Lab.t(ru,en);
   const unknown = reason => ({state:'unknown',entries:[],publicOrigin:false,source:'',reason});
-  let pendingSnapshot, refreshAfter = 0;
+  let lastAttempt, pendingSnapshot, refreshAfter = 0;
 
   // Every graph and node shares a fixed catalog request. No project data enters its URL or body.
   function loadSnapshot() {
-    if (!pendingSnapshot || Date.now() >= refreshAfter) {
-      refreshAfter = Infinity;
-      pendingSnapshot = LabHostedAudit.load(undefined,{publicTree:true}).then(index => {
-        refreshAfter = Math.max(Date.now()+60000,index.expires*1000);
+    if (!pendingSnapshot && (!lastAttempt || Date.now() >= refreshAfter)) {
+      pendingSnapshot = lastAttempt = LabHostedAudit.load(undefined,{publicTree:true}).then(index => {
+        refreshAfter = index.fresh ? index.expires*1000 : Date.now()+60000;
         return index;
       }, error => {
         refreshAfter = Date.now()+60000;
         throw error;
-      });
+      }).finally(() => {pendingSnapshot = undefined;});
     }
-    return pendingSnapshot;
+    return lastAttempt;
   }
 
   function distinctFindings(records) {

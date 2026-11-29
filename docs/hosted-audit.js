@@ -8,8 +8,15 @@
   const now=()=>Math.floor(Date.now()/1000);
   const seconds=x=>Number.isSafeInteger(x) && x>0 && x<8640000000000;
 
+  const sourceTimeout=15000, loadTimeout=30000;
+  const maxArchiveBytes=16*1024*1024, maxJsonBytes=128*1024*1024;
+  const sizeError=()=>Error('HOSTED_SNAPSHOT_SIZE');
+  const timeoutError=()=>Error('HOSTED_SNAPSHOT_TIMEOUT');
+  const cancel=stream=>{if(stream)void stream.cancel().catch(()=>{});};
+
   async function load(signal, {publicTree=false}={}) {
     signal?.throwIfAborted();
+    const deadline=performance.now()+loadTimeout;
     const location=window.location;
     let sources=['hosted'];
     if(publicTree && location?.origin==='https://deploom-migration-lab.beamyhorse.chatgpt.site') {
@@ -19,18 +26,20 @@
     }
     let latest, failure;
     for(const source of sources) {
-      let index=snapshots.get(source);
-      if(index?.fresh)return index;
+      const cached=snapshots.get(source);
+      if(cached?.fresh)return cached;
       try {
-        const downloaded=await readSnapshot(signal,source);
-        if(!index || downloaded.published>=index.published) {
-          index=downloaded;
-          snapshots.set(source,index);
-        }
+        const archive=source!=='hosted';
+        const target=source==='public-archive'?publicCatalog:archive?url+'.gz':url;
+        const downloaded=await attempt(target,archive,signal,deadline) ??
+          await attempt(url+'.gz',true,signal,deadline);
+        const current=snapshots.get(source);
+        if(!current || downloaded.published>=current.published)snapshots.set(source,downloaded);
       } catch(error) {
-        if(signal?.aborted || sources.length===1)throw error;
+        signal?.throwIfAborted();
         failure=error;
       }
+      const index=snapshots.get(source);
       if(index?.fresh)return index;
       if(index && (!latest || index.published>latest.published))latest=index;
     }
@@ -38,36 +47,98 @@
     throw failure || Error('HOSTED_SNAPSHOT');
   }
 
-  async function readSnapshot(signal, source) {
-    const publishedCatalog=source==='public-archive';
-    const options={method:'GET',mode:publishedCatalog?'cors':'same-origin',credentials:publishedCatalog?'omit':'same-origin',
-      redirect:'error',referrerPolicy:'no-referrer',cache:'no-cache',signal};
-    let compressed=source!=='hosted';
-    let response=await fetch(publishedCatalog?publicCatalog:compressed?url+'.gz':url,options);
-    if(!compressed && response.status===404) {
-      response=await fetch(url+'.gz',options);
-      compressed=true;
+  async function attempt(target, archive, parent, deadline) {
+    parent?.throwIfAborted();
+    const start=performance.now();
+    const attemptDeadline=Math.min(deadline,start+sourceTimeout);
+    if(attemptDeadline<=start)throw timeoutError();
+    const controller=new AbortController(), {signal}=controller;
+    const abort=()=>controller.abort(parent.reason);
+    const expired=new Promise((_,reject)=>{
+      signal.addEventListener('abort',()=>reject(signal.reason),{once:true});
+    });
+    parent?.addEventListener('abort',abort,{once:true});
+    const timer=setTimeout(()=>controller.abort(timeoutError()),attemptDeadline-start);
+    try {
+      return await Promise.race([readSnapshot(target,archive,signal,attemptDeadline),expired]);
+    } finally {
+      clearTimeout(timer);
+      parent?.removeEventListener('abort',abort);
     }
-    if(!response.ok)throw Error('HOSTED_SNAPSHOT');
-    let index;
-    if(compressed) {
-      // Static hosts can serve an archive or send Content-Encoding and let the browser unpack it.
-      const blob=await response.blob();
-      const magic=new Uint8Array(await blob.slice(0,2).arrayBuffer());
-      const body=magic[0]===0x1f && magic[1]===0x8b
-        ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
-      // Decode incrementally; buffering the whole uncompressed byte stream again adds a large peak.
-      const reader=body.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
-      let json='';
+  }
+
+  async function readJson(body, archive, signal) {
+    const input=body.getReader();
+    let reader=input;
+    const stop=()=>{cancel(reader);if(reader!==input)cancel(input);};
+    signal.addEventListener('abort',stop,{once:true});
+    try {
+      const prefix=[];
+      let length=0;
+      if(archive) {
+        // A .gz URL can be delivered as a raw gzip file or decoded by fetch.
+        while(length<2) {
+          const {done,value}=await input.read();
+          signal.throwIfAborted();
+          if(done)break;
+          if(value.byteLength){prefix.push(value);length+=value.byteLength;}
+        }
+        const first=prefix[0], second=first?.byteLength===1?prefix[1]?.[0]:first?.[1];
+        if(first?.[0]===0x1f && second===0x8b) {
+          let bytes=0;
+          const compressed=new ReadableStream({
+            async pull(controller) {
+              const {done,value}=prefix.length?{value:prefix.shift()}:await input.read();
+              signal.throwIfAborted();
+              if(done){controller.close();return;}
+              bytes+=value.byteLength;
+              if(bytes>maxArchiveBytes)throw sizeError();
+              controller.enqueue(value);
+            },
+            cancel:()=>cancel(input),
+          });
+          reader=compressed.pipeThrough(new DecompressionStream('gzip')).getReader();
+        }
+      }
+      const decoder=new TextDecoder('utf-8',{fatal:true});
+      let bytes=0, json='';
       while(true) {
-        const {value,done}=await reader.read();
+        const {done,value}=prefix.length && reader===input?{value:prefix.shift()}:await reader.read();
+        signal.throwIfAborted();
         if(done)break;
+        bytes+=value.byteLength;
+        if(bytes>maxJsonBytes)throw sizeError();
         json+=decoder.decode(value,{stream:true});
       }
-      index=JSON.parse(json+decoder.decode());
-    } else {
-      index=await response.json();
+      return JSON.parse(json+decoder.decode());
+    } finally {
+      signal.removeEventListener('abort',stop);
+      stop();
+      if(reader!==input)reader.releaseLock();
+      input.releaseLock();
     }
+  }
+
+  async function readSnapshot(target, archive, signal, deadline) {
+    const published=target===publicCatalog;
+    const options={method:'GET',mode:published?'cors':'same-origin',credentials:published?'omit':'same-origin',
+      redirect:'error',referrerPolicy:'no-referrer',cache:'no-cache',signal};
+    const response=await fetch(target,options);
+    if(signal.aborted || !response.ok || !response.body) {
+      cancel(response.body);
+      signal.throwIfAborted();
+      if(!archive && response.status===404)return null;
+      throw Error('HOSTED_SNAPSHOT');
+    }
+    // Fetch exposes the decoded body and may still report its encoded Content-Length.
+    const encoding=response.headers.get('content-encoding');
+    const limit=encoding && encoding!=='identity'?maxArchiveBytes:maxJsonBytes;
+    if(Number(response.headers.get('content-length'))>limit) {
+      cancel(response.body);
+      throw sizeError();
+    }
+    const index=await readJson(response.body,archive,signal);
+    if(performance.now()>=deadline)throw timeoutError();
     if(!object(index) || index.schema!==1 || index.source!=='OSV' || index.coverage!=='npm-ecosystem' ||
       index.ecosystem!=='npm' || !seconds(index.published) || !seconds(index.expires) ||
       index.expires<=index.published || index.published>now() || !Number.isSafeInteger(index.rows) ||
@@ -78,7 +149,8 @@
       rows+=entries.length;
     }
     if(rows!==index.rows)throw Error('HOSTED_SNAPSHOT');
-    signal?.throwIfAborted();
+    signal.throwIfAborted();
+    if(performance.now()>=deadline)throw timeoutError();
     Object.defineProperty(index,'fresh',{get:()=>index.published<=now() && now()<index.expires});
     known.add(index);return index;
   }
