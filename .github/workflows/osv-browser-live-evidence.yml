@@ -1,0 +1,134 @@
+name: Temporary live OSV browser evidence
+
+on:
+  pull_request:
+    branches: [codex/nov29-playground-osv-regression]
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    name: Read public OSV response and result in Chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Check fixed public assets with a fresh Chromium profile
+        shell: bash
+        run: |
+          google-chrome --version
+          node <<'NODE'
+          'use strict';
+          const {spawn}=require('node:child_process');
+          const {mkdtemp,readFile,rm}=require('node:fs/promises');
+          const {tmpdir}=require('node:os');
+          const {join}=require('node:path');
+          const {once}=require('node:events');
+          const {setTimeout:pause}=require('node:timers/promises');
+          
+          const sites='https://deploom-migration-lab.beamyhorse.chatgpt.site';
+          
+          async function receipts() {
+            const name='audit-data/osv-npm-v1.json.gz';
+            const publicArchive='https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz';
+            const result={origin:location.origin,userAgent:navigator.userAgent,requests:[]};
+            async function observed(target,options) {
+              const response=await fetch(target,options);
+              const header=name=>response.headers.get(name);
+              result.requests.push({url:response.url,method:options.method||'GET',range:options.headers?.Range||null,
+                status:response.status,type:response.type,contentEncoding:header('content-encoding'),
+                contentLength:header('content-length'),contentRange:header('content-range'),contentType:header('content-type')});
+              return response;
+            }
+            async function probe(target,mode) {
+              try { const response=await observed(target,{mode,cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)}); await response.body?.cancel(); }
+              catch(error){result.requests.push({target,error:error.message});}
+            }
+            await probe(name,'same-origin');
+            await probe(publicArchive,'cors');
+            let blockedPublic=0;
+            const profile={location};
+            install(profile,(target,options)=>{
+              if(target===publicArchive){blockedPublic++;return Promise.reject(Error('Public fallback is offline in this check'));}
+              return observed(target,options);
+            });
+            try {
+              const snapshot=await profile.LabHostedAudit.load(undefined,{publicTree:true});
+              const records=new Map(), row={name:'nth-check',version:'1.0.2',publicOrigin:true};
+              profile.LabHostedAudit.check(snapshot,[row],records);
+              result.snapshot={published:new Date(snapshot.published*1000).toISOString(),fresh:snapshot.fresh,
+                verdict:row.state,findings:[...records.values()].map(({id,level})=>({id,level}))};
+            } catch(error){result.snapshot={error:error.message};}
+            result.blockedPublic=blockedPublic;
+            return result;
+          }
+          
+          (async()=>{
+            const profile=await mkdtemp(join(tmpdir(),'playground-live-'));
+            const browser=spawn('google-chrome',['--headless','--disable-gpu','--disable-background-networking','--no-first-run',
+              '--no-default-browser-check','--user-data-dir='+profile,'--remote-debugging-port=0','about:blank'],{stdio:['ignore','ignore','pipe']});
+            let socket;
+            try {
+              const base=await new Promise((resolve,reject)=>{
+                let stderr='';
+                browser.stderr.on('data',buffer=>{
+                  stderr+=buffer;
+                  const match=stderr.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//);
+                  if(match)resolve('http://127.0.0.1:'+match[1]);
+                });
+                browser.once('error',reject);
+                browser.once('exit',code=>reject(Error('Chrome exited '+code+'\n'+stderr)));
+                setTimeout(()=>reject(Error('Chrome did not start\n'+stderr)),10000).unref();
+              });
+              const list=await (await fetch(base+'/json/list')).json();
+              socket=new WebSocket(list.find(t=>t.type==='page').webSocketDebuggerUrl);
+              await once(socket,'open');
+              let id=0;
+              function command(method,params) {
+                const key=++id;
+                return new Promise((resolve,reject)=>{
+                  const receive=event=>{
+                    const message=JSON.parse(event.data);
+                    if(message.id!==key)return;
+                    socket.removeEventListener('message',receive);
+                    if(message.error)reject(Error(message.error.message));
+                    else resolve(message.result);
+                  };
+                  socket.addEventListener('message',receive);
+                  socket.send(JSON.stringify({id:key,method,params}));
+                });
+              }
+              const evaluate=async expression=>{
+                const result=await command('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+                if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
+                return result.result.value;
+              };
+              const nav=await command('Page.navigate',{url:sites+'/tree.html?lang=en'});
+              if(nav.errorText)throw Error(nav.errorText);
+              let ready=false;
+              for(let i=0; i<50 && !ready; i++){
+                try{ready=await evaluate('location.origin==='+JSON.stringify(sites)+'&&document.readyState==="complete"');}catch{}
+                if(!ready)await pause(200);
+              }
+              if(!ready)throw Error('Official Sites origin did not load');
+              const [semver,severity,source]=await Promise.all(['docs/vendor/semver.js','docs/severity.js','docs/hosted-audit.js'].map(name=>readFile(name,'utf8')));
+              const expression='(async()=>{ const Lab={t:(_,en)=>en}; '+semver+'\n'+severity+
+                '\nconst LabSeverity=window.LabSeverity; const install=(window,fetch)=>{'+source+'}; return ('+receipts.toString()+')(); })()';
+              const result=await evaluate(expression);
+              console.log(JSON.stringify(result,null,2));
+              if(!result.snapshot.fresh || result.snapshot.verdict!=='found' || !result.snapshot.findings.length || result.blockedPublic)process.exitCode=1;
+            } finally {
+              socket?.close();
+              if(browser.exitCode===null){const ended=once(browser,'exit');browser.kill();await ended;}
+              await rm(profile,{recursive:true,force:true});
+            }
+          })().catch(error=>{console.error(error);process.exitCode=1;});
+          NODE
