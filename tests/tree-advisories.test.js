@@ -12,13 +12,14 @@ function index(overrides={}) {
   return {schema:1,source:'OSV',ecosystem:'npm',coverage:'npm-ecosystem',rows:1,published:now-500,expires:now+500,
     packages:{'nth-check':[advisory('GHSA-example')]},...overrides};
 }
-function fixture(data) {
+function fixture(data, {fetch=()=>new Response(JSON.stringify(data)),...globals}={}) {
   const requests = [];
-  const context = vm.createContext({Lab:{t:(_,en)=>en},URL,fetch:async (url,options) => {
-    requests.push({url,options});
-    if (!data) throw Error('unavailable');
-    return {ok:true,json:async()=>data};
-  }});
+  const context = vm.createContext({Lab:{t:(_,en)=>en},URL,Response,AbortController,ReadableStream,TextDecoder,
+    DecompressionStream,performance,setTimeout,clearTimeout,fetch:async (url,options) => {
+      requests.push({url,options});
+      if (!data) throw Error('unavailable');
+      return fetch(url,options);
+    },...globals});
   context.window=context;
   const files=['vendor/semver.js','vendor/js-yaml.min.js','vendor/yarn-classic.js','yarn-lock.js','lock-graph.js',
     'severity.js','audit-model.js','hosted-audit.js','tree-advisories.js'];
@@ -86,5 +87,64 @@ test('incomplete, unavailable and expired data never produce a clean verdict',as
     const result=await map.lookup(key);
     assert.equal(result.state,'unknown');assert.ok(result.reason);
     await map.lookup(key);assert.equal(f.requests.length,1);
+  }
+});
+
+test('a bounded refresh retains stale high findings and provenance, then retries after the cooldown',async t=>{
+  t.mock.timers.enable({apis:['setTimeout','Date'],now:now*1000});
+  const plain='audit-data/osv-npm-v1.json', packed=plain+'.gz';
+  const raw='https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz';
+  for(const [address,sources] of [
+    ['http://localhost/tree.html',[plain]],
+    ['https://levencode-labs.github.io/deploom-playground/tree.html',[raw,packed]],
+    ['https://deploom-migration-lab.beamyhorse.chatgpt.site/tree.html',[packed,raw]],
+  ]) {
+    t.mock.timers.setTime(now*1000);
+    let phase='fresh';
+    const data=index({expires:now+500});
+    const f=fixture(data,{Date,performance:{now:()=>Date.now()},location:new URL(address),fetch(url){
+      if(phase==='pending')return new Promise(()=>{});
+      const body=phase==='recovered'
+        ? index({published:now+500,expires:now+1300,packages:{'nth-check':[advisory('NEW-HIGH')]}})
+        : data;
+      const json=JSON.stringify(body);
+      if(url!==raw)return new Response(json);
+      const gzip=require('node:zlib').gzipSync(json);
+      return new Response(gzip,{headers:{'content-length':String(gzip.byteLength)}});
+    }});
+    const key='node_modules/nth-check';
+    const map=f.forLock(npm({[key]:tarball('1.0.2')}));
+    const before=await map.lookup(key);
+    assert.equal(before.state,'found');
+    assert.equal(before.entries[0].level,'High');
+
+    t.mock.timers.tick(500000);
+    phase='pending';
+    const pending=[map.lookup(key),map.lookup(key)];
+    assert.ok(f.requests[1].options.signal);
+    t.mock.timers.tick(15000);
+    if(sources.length===2) {
+      await new Promise(resolve=>setImmediate(resolve));
+      assert.ok(f.requests[2].options.signal);
+      t.mock.timers.tick(15000);
+    }
+    const [stale,concurrent]=await Promise.all(pending);
+    assert.equal(stale.state,'unknown');
+    assert.equal(stale.publicOrigin,true);
+    assert.equal(stale.entries[0].level,'High');
+    assert.equal(stale.entries[0].id,before.entries[0].id);
+    assert.equal(stale.source,before.source);
+    assert.match(stale.reason,/expired/);
+    assert.deepEqual(concurrent,stale);
+    assert.deepEqual(f.requests.map(({url})=>url),[sources[0],...sources]);
+    assert.equal((await map.lookup(key)).state,'unknown');
+    assert.equal(f.requests.length,1+sources.length);
+
+    phase='recovered';
+    t.mock.timers.tick(60000);
+    const recovered=await map.lookup(key);
+    assert.equal(recovered.state,'found');
+    assert.equal(recovered.entries[0].id,'NEW-HIGH');
+    assert.equal(f.requests.at(-1).url,sources[0]);
   }
 });

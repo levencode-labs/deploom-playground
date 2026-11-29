@@ -113,7 +113,7 @@ async function checkYarnAuditHandoff(browser,base) {
       await page.locator('#shared-lock').setInputFiles(file('yarn.lock',lockText));
       await page.locator('#shared-lock-zone[data-filled=true]').waitFor();
       const start=requests.length;
-      await page.locator('main a[href*="audit.html"]').first().click();
+      await page.locator('main a[data-thread="project"]').click();
       await runReport(flavor,coverage);
       // Static hosts can serve audit.html at /audit without changing the address.
       await page.goto(base+'/lab/audit?lang=en');

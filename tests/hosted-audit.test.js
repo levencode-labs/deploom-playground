@@ -8,14 +8,18 @@ function snapshot(packages,extra={}) {
   return {schema:1,source:'OSV',ecosystem:'npm',coverage:'npm-ecosystem',published:timestamp-90,expires:timestamp+500,
     rows:Object.values(packages).reduce((total,records)=>total+records.length,0),packages,...extra};
 }
-function model(data) {
-  const requests=[];
-  const ctx=vm.createContext({Lab:{t:(_,en)=>en},fetch:async(path,opts)=>{
-    requests.push([path,opts]);return {ok:true,json:async()=>structuredClone(data)};
-  }});
+const browser={AbortController,DecompressionStream,Response,TextDecoder,ReadableStream,performance};
+function context(fetch,overrides={}) {
+  const ctx=vm.createContext({...browser,Lab:{t:(_,en)=>en},setTimeout,clearTimeout,fetch,...overrides});
   ctx.window=ctx;
   for(const script of ['vendor/semver.js','severity.js','hosted-audit.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',script),'utf8'),ctx,{filename:script});
-  const api=ctx.LabHostedAudit;
+  return ctx.LabHostedAudit;
+}
+function model(data) {
+  const requests=[];
+  const api=context(async(path,opts)=>{
+    requests.push([path,opts]);return new Response(JSON.stringify(data));
+  });
   async function run(rows) {
     const signal=new AbortController().signal, index=await api.load(signal),records=new Map();
     api.check(index,rows,records,signal);return records;
@@ -111,10 +115,14 @@ test('the packed hosted export is a fixed same-origin fallback for a missing pla
   const raw=snapshot({pkg:[advisory('A',[{introduced:'0'}])]}, {advisories:{A:{summary:'Title'}}});
   const calls=[];
   for(const encoded of [true,false]) {
-    const ctx=vm.createContext({Lab:{t:(_,en)=>en},Response,DecompressionStream,TextDecoder,fetch:async(url,options)=>{
+    const ctx=vm.createContext({...browser,Lab:{t:(_,en)=>en},setTimeout,clearTimeout,fetch:async(url,options)=>{
       calls.push({url,options});
       if(!url.endsWith('.gz'))return new Response(null,{status:404});
-      return new Response(encoded?require('node:zlib').gzipSync(Buffer.from(JSON.stringify(raw))):JSON.stringify(raw));
+      if(!encoded)return new Response(JSON.stringify(raw));
+      const gzip=require('node:zlib').gzipSync(JSON.stringify(raw));
+      return new Response(new ReadableStream({start(controller){
+        controller.enqueue(gzip.subarray(0,1));controller.enqueue(gzip.subarray(1));controller.close();
+      }}));
     }});
     ctx.window=ctx;
     for(const s of ['vendor/semver.js','severity.js','hosted-audit.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',s),'utf8'),ctx);
@@ -125,11 +133,12 @@ test('the packed hosted export is a fixed same-origin fallback for a missing pla
   const paths=['audit-data/osv-npm-v1.json','audit-data/osv-npm-v1.json.gz'];
   assert.deepEqual(calls.map(({url})=>url),paths.concat(paths));
   assert.ok(calls.every(({options})=>options.mode==='same-origin' && options.redirect==='error' && options.body===undefined));
+  assert.deepEqual(calls.map(({options})=>options.headers?.Range),[undefined,'bytes=0-16777215',undefined,'bytes=0-16777215']);
 });
 
 test('a truncated compressed snapshot does not provide a trusted index',async()=>{
   const payload=Buffer.from(require('node:zlib').gzipSync(JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]})))).subarray(0,16);
-  const ctx=vm.createContext({Response,DecompressionStream,TextDecoder,fetch:async url=>
+  const ctx=vm.createContext({...browser,setTimeout,clearTimeout,fetch:async url=>
     url.endsWith('.gz')?new Response(payload):new Response(null,{status:404})});
   ctx.window=ctx;
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs/hosted-audit.js'),'utf8'),ctx);
@@ -151,9 +160,11 @@ test('the tree loads the configured fixed source without sending project informa
   ];
   for(const [page,source] of sites) {
     const requests=[];
-    const ctx=vm.createContext({location:new URL(page+'?private=project'),Response,TextDecoder,DecompressionStream,fetch:async(url,opts)=>{
+    const ctx=vm.createContext({...browser,setTimeout,clearTimeout,location:new URL(page+'?private=project'),fetch:async(url,opts)=>{
       requests.push({url,opts});
-      return new Response(url.endsWith('.gz') ? require('node:zlib').gzipSync(JSON.stringify(data)) : JSON.stringify(data));
+      if(!url.endsWith('.gz'))return new Response(JSON.stringify(data));
+      const gzip=require('node:zlib').gzipSync(JSON.stringify(data));
+      return new Response(gzip,url===archive?{headers:{'content-length':String(gzip.byteLength)}}:{});
     }});
     ctx.window=ctx;vm.runInContext(code,ctx);
     const tree=await ctx.LabHostedAudit.load(undefined,{publicTree:true});
@@ -163,6 +174,7 @@ test('the tree loads the configured fixed source without sending project informa
     assert.equal(opts.credentials,source===archive?'omit':'same-origin');
     assert.equal(opts.mode,source===archive?'cors':'same-origin');
     assert.equal(opts.referrerPolicy,'no-referrer');assert.equal(opts.redirect,'error');assert.equal(opts.body,undefined);
+    assert.equal(opts.headers?.Range,source===packed?'bytes=0-16777215':undefined);
     await ctx.LabHostedAudit.load();
     assert.equal(requests.at(-1).url,plain);
   }
@@ -174,12 +186,15 @@ test('the official tree uses a fresh alternate or retains stale dated findings i
   const code=fs.readFileSync(path.join(__dirname,'../docs/hosted-audit.js'),'utf8');
   for(const first of [stale,null]) for(const second of [data,null]) {
     const calls=[];
-    const ctx=vm.createContext({location:new URL('https://deploom-migration-lab.beamyhorse.chatgpt.site/tree'),
-      Response,TextDecoder,DecompressionStream,fetch:async(url,options)=>{
+    const ctx=vm.createContext({...browser,setTimeout,clearTimeout,location:new URL('https://deploom-migration-lab.beamyhorse.chatgpt.site/tree'),
+      fetch:async(url,options)=>{
         calls.push({url,options});
         const payload=url.startsWith('https://')?second:first;
         if(!payload)throw TypeError('offline');
-        return new Response(JSON.stringify(payload));
+        const json=JSON.stringify(payload);
+        if(!url.startsWith('https://'))return new Response(json);
+        const gzip=require('node:zlib').gzipSync(json);
+        return new Response(gzip,{headers:{'content-length':String(gzip.byteLength)}});
       }});
     ctx.window=ctx;vm.runInContext(code,ctx);
     const loading=ctx.LabHostedAudit.load(undefined,{publicTree:true});
@@ -192,5 +207,185 @@ test('the official tree uses a fresh alternate or retains stale dated findings i
     assert.equal(calls.length,2);assert.equal(calls[0].url,'audit-data/osv-npm-v1.json.gz');
     assert.equal(calls[1].url,'https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz');
     assert.equal(calls[1].options.credentials,'omit');assert.equal(calls[1].options.referrerPolicy,'no-referrer');
+  }
+});
+
+test('each official source gets a deadline and a timed-out first source falls back',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const data=snapshot({pkg:[advisory('A',[{introduced:'0'}])]});
+  const calls=[];
+  const api=context((url,{signal})=>{
+    calls.push({url,signal});
+    return calls.length===1 ? new Promise(()=>{}) : new Response(JSON.stringify(data));
+  },{location:new URL('https://levencode-labs.github.io/deploom-playground/tree.html')});
+  const load=api.load(undefined,{publicTree:true});
+  assert.ok(calls[0].signal);
+  assert.equal(calls[0].signal.aborted,false);
+  t.mock.timers.tick(15000);
+  assert.equal((await load).fresh,true);
+  assert.equal(calls[0].signal.aborted,true);
+  assert.equal(calls[1].url,'audit-data/osv-npm-v1.json.gz');
+  assert.equal(calls[1].signal.aborted,false);
+});
+
+test('a stalled hosted archive body is cancelled and caller abort stops all fallback',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let started, cancelled=0;
+  const reading=new Promise(resolve=>{started=resolve;});
+  const calls=[];
+  const api=context((url,{signal})=>{
+    calls.push({url,signal});
+    if(!url.endsWith('.gz'))return new Response(null,{status:404});
+    return new Response(new ReadableStream({pull(){started();return new Promise(()=>{});},cancel(){cancelled++;}}));
+  });
+  const load=api.load();
+  await reading;
+  assert.equal(calls.length,2);
+  assert.ok(calls[1].signal);
+  const failure=assert.rejects(load,/HOSTED_SNAPSHOT_TIMEOUT/);
+  t.mock.timers.tick(15000);
+  await failure;
+  assert.equal(calls[1].signal.aborted,true);
+  assert.equal(cancelled,1);
+
+  const controller=new AbortController();
+  const pending=context((url,{signal})=>{
+    calls.push({url,signal});return new Promise(()=>{});
+  },{location:new URL('https://levencode-labs.github.io/deploom-playground/tree.html')});
+  const aborting=pending.load(controller.signal,{publicTree:true});
+  controller.abort();
+  await assert.rejects(aborting,{name:'AbortError'});
+  assert.equal(calls.length,3);
+  assert.equal(calls[2].signal.aborted,true);
+});
+
+test('browser-decoded responses require a valid encoded Content-Length',async()=>{
+  const data=JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]}));
+  const goodLength=require('node:zlib').gzipSync(data).byteLength;
+  for(const target of ['audit-data/osv-npm-v1.json','audit-data/osv-npm-v1.json.gz']) {
+    for(const length of [null,'invalid','1.5','0',String(17*1024*1024),String(goodLength)]) {
+      const headers={'content-encoding':'gzip'};
+      if(length!==null)headers['content-length']=length;
+      const api=context(url=>url===target?new Response(data,{headers}):new Response(null,{status:404}));
+      if(length===String(goodLength))assert.equal((await api.load()).fresh,true);
+      else await assert.rejects(api.load(),/HOSTED_SNAPSHOT_SIZE/);
+    }
+  }
+});
+
+test('an official CORS response needs visible identity encoding or a bounded transfer length',async()=>{
+  const archived='https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz';
+  const local='audit-data/osv-npm-v1.json.gz';
+  const data=id=>JSON.stringify(snapshot({pkg:[advisory(id,[{introduced:'0'}])]}));
+  const text=data('PRIMARY'), gzip=require('node:zlib').gzipSync(text);
+  for(const [body, length, encoding, accepted] of [
+    [gzip,String(gzip.byteLength),null,true],
+    [gzip,null,'identity',true],
+    [text,String(gzip.byteLength),null,true],
+    [gzip,null,null,false],
+    [text,null,null,false],
+    [text,'1e3',null,false],
+  ]) {
+    const calls=[];
+    const api=context(url=>{
+      calls.push(url);
+      if(url===local)return new Response(data('FALLBACK'));
+      const headers={};
+      if(length!==null)headers['content-length']=length;
+      if(encoding!==null)headers['content-encoding']=encoding;
+      return new Response(body,{headers});
+    },{location:new URL('https://levencode-labs.github.io/deploom-playground/tree.html')});
+    const result=await api.load(undefined,{publicTree:true});
+    assert.equal(result.packages.pkg[0].id,accepted?'PRIMARY':'FALLBACK');
+    assert.deepEqual(calls,accepted?[archived]:[archived,local]);
+  }
+});
+
+test('the Sites archive requests bounded identity transfer with the public fallback offline',async()=>{
+  const local='audit-data/osv-npm-v1.json.gz';
+  const packed=require('node:zlib').gzipSync(JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]})));
+  const location=new URL('https://deploom-migration-lab.beamyhorse.chatgpt.site/tree.html');
+  for(const [status, headers] of [
+    [200,{}],[206,{'content-range':'bytes 0-'+(packed.byteLength-1)+'/'+packed.byteLength}],
+  ]) {
+    const calls=[];
+    const api=context((url,options)=>{
+      calls.push(url);
+      if(url!==local)throw Error('offline');
+      // Simulate a server adding an outer gzip coding only on an ordinary request.
+      if(options.headers?.Range!=='bytes=0-16777215')return new Response(packed,{headers:{'content-encoding':'gzip'}});
+      return new Response(packed,{status,headers});
+    },{location});
+    assert.equal((await api.load(undefined,{publicTree:true})).fresh,true);
+    assert.deepEqual(calls,[local]);
+  }
+});
+
+test('only a complete identity range can provide a hosted snapshot',async()=>{
+  const packed=require('node:zlib').gzipSync(JSON.stringify(snapshot({pkg:[advisory('A',[{introduced:'0'}])]})));
+  const size=packed.byteLength, complete='bytes 0-'+(size-1)+'/'+size;
+  for(const headers of [
+    {},
+    {'content-range':'bytes 1-'+(size-1)+'/'+size},
+    {'content-range':'bytes 0-'+(size-2)+'/'+size},
+    {'content-range':'bytes 0-'+(size-1)+'/*'},
+    {'content-range':'bytes 0-16777216/16777217'},
+    {'content-range':'bytes 0-'+size+'/'+(size+1)},
+    {'content-range':'bytes 0-'+(size-2)+'/'+(size-1)},
+    {'content-range':complete,'content-length':String(size-1)},
+    {'content-range':complete,'content-encoding':'gzip','content-length':String(size)},
+  ]) {
+    const api=context(url=>url.endsWith('.gz')?new Response(packed,{status:206,headers}):new Response(null,{status:404}));
+    await assert.rejects(api.load(),/HOSTED_SNAPSHOT/);
+  }
+  const unsolicited=context(()=>new Response(packed,{status:206,headers:{'content-range':complete}}));
+  await assert.rejects(unsolicited.load(),/HOSTED_SNAPSHOT/);
+});
+
+test('snapshot size limits apply before parsing and also without a content length',async()=>{
+  let rejectedBody=false;
+  const tooLong=new Response(new ReadableStream({cancel(){rejectedBody=true;}}),{
+    headers:{'content-encoding':'gzip','content-length':String(17*1024*1024)},
+  });
+  await assert.rejects(context(()=>tooLong).load(),/HOSTED_SNAPSHOT_SIZE/);
+  assert.equal(rejectedBody,true);
+  const chunk=new Uint8Array(1024*1024);
+  const countStream=(chunks,{archive=false}={})=>{
+    let pulled=0,cancelled=false;
+    const body=new ReadableStream({
+      pull(controller){
+        if(pulled===chunks){controller.close();return;}
+        if(archive && pulled===0) controller.enqueue(Uint8Array.of(0x1f,0x8b));
+        else controller.enqueue(chunk);
+        pulled++;
+      },
+      cancel(){cancelled=true;},
+    });
+    return {body,stats:()=>({pulled,cancelled})};
+  };
+  const ignoredDecoder=class { decode() { return ''; } };
+  for(const mode of ['plain','archive','decoded']) {
+    const archive=mode!=='plain';
+    const input=countStream(mode==='archive'?30:mode==='decoded'?4:140,{archive});
+    const expanded=countStream(140);
+    const response=new Response(input.body);
+    const api=context(url=>archive && !url.endsWith('.gz')?new Response(null,{status:404}):response,{
+      DecompressionStream:class {
+        constructor() {
+          if(mode==='archive')return new TransformStream();
+          this.readable=expanded.body;
+          this.writable=new WritableStream();
+        }
+      },
+      TextDecoder:ignoredDecoder,
+    });
+    await assert.rejects(api.load(),/HOSTED_SNAPSHOT_SIZE/);
+    if(mode==='decoded') {
+      assert.equal(expanded.stats().cancelled,true);
+      assert.ok(expanded.stats().pulled<=131);
+    } else {
+      assert.equal(input.stats().cancelled,true);
+      assert.ok(input.stats().pulled<=(mode==='archive'?19:131));
+    }
   }
 });
