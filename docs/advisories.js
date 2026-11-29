@@ -107,7 +107,7 @@
       const index=await LabHostedAudit.load(signal);
       const publicOrigin=publicVersions.has(name+'@'+version);
       const row={name,version,publicOrigin}, records=new Map();
-      LabHostedAudit.check(index,[row],records,signal);
+      await LabHostedAudit.check(index,[row],records,signal);
       const date=seconds=>new Date(seconds*1000).toISOString().replace('T',' ').slice(0,19)+' UTC';
       const source='OSV · '+date(index.published)+' · '+t('действителен до ','expires ')+date(index.expires);
       const provenance=records.size && !publicOrigin ? t('Совпали имя и версия с записью для публичного npm.','The name and version match a public npm entry.') : '';
