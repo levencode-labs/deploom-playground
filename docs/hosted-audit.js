@@ -4,8 +4,13 @@
   const publicCatalog='https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz';
   const object=x=>x!==null && typeof x==='object' && !Array.isArray(x);
   const known=new WeakSet();
+  const workers=new WeakMap();
+  const openWorkers=new Set();
   const snapshots=new Map();
   const now=()=>Math.floor(Date.now()/1000);
+  const workerUrl=typeof document==='object' && document.currentScript?.src;
+  // The tree can keep two sources while refreshing one of them.
+  const maxWorkers=3;
   const seconds=x=>Number.isSafeInteger(x) && x>0 && x<8640000000000;
 
   const sourceTimeout=15000, loadTimeout=30000;
@@ -13,6 +18,15 @@
   const sizeError=()=>Error('HOSTED_SNAPSHOT_SIZE');
   const timeoutError=()=>Error('HOSTED_SNAPSHOT_TIMEOUT');
   const cancel=stream=>{if(stream)void stream.cancel().catch(()=>{});};
+
+  function cachedSnapshot(source) {
+    const index=snapshots.get(source);
+    if(workers.get(index)?.failed()) {
+      snapshots.delete(source);
+      return;
+    }
+    return index;
+  }
 
   async function load(signal, {publicTree=false}={}) {
     signal?.throwIfAborted();
@@ -26,20 +40,23 @@
     }
     let latest, failure;
     for(const source of sources) {
-      const cached=snapshots.get(source);
+      const cached=cachedSnapshot(source);
       if(cached?.fresh)return cached;
       try {
         const archive=source!=='hosted';
         const target=source==='public-archive'?publicCatalog:archive?url+'.gz':url;
         const downloaded=await attempt(target,archive,signal,deadline) ??
           await attempt(url+'.gz',true,signal,deadline);
-        const current=snapshots.get(source);
-        if(!current || downloaded.published>=current.published)snapshots.set(source,downloaded);
+        const current=cachedSnapshot(source);
+        if(!current || downloaded.published>=current.published) {
+          workers.get(current)?.retire();
+          snapshots.set(source,downloaded);
+        } else workers.get(downloaded)?.close();
       } catch(error) {
         signal?.throwIfAborted();
         failure=error;
       }
-      const index=snapshots.get(source);
+      const index=cachedSnapshot(source);
       if(index?.fresh)return index;
       if(index && (!latest || index.published>latest.published))latest=index;
     }
@@ -61,6 +78,10 @@
     const timer=setTimeout(()=>controller.abort(timeoutError()),attemptDeadline-start);
     try {
       return await Promise.race([readSnapshot(target,archive,signal,attemptDeadline),expired]);
+    } catch(error) {
+      // A terminated worker may still hold the transferred response stream open.
+      controller.abort(error);
+      throw error;
     } finally {
       clearTimeout(timer);
       parent?.removeEventListener('abort',abort);
@@ -129,6 +150,86 @@
     }
   }
 
+  function validate(index, timestamp) {
+    if(!object(index) || index.schema!==1 || index.source!=='OSV' || index.coverage!=='npm-ecosystem' ||
+      index.ecosystem!=='npm' || !seconds(index.published) || !seconds(index.expires) ||
+      index.expires<=index.published || index.published>timestamp || !Number.isSafeInteger(index.rows) ||
+      index.rows<1 || !object(index.packages))throw Error('HOSTED_SNAPSHOT');
+    let rows=0;
+    for(const entries of Object.values(index.packages)) {
+      if(!Array.isArray(entries) || !entries.length)throw Error('HOSTED_SNAPSHOT');
+      rows+=entries.length;
+    }
+    if(rows!==index.rows)throw Error('HOSTED_SNAPSHOT');
+    return index;
+  }
+
+  function openWorker() {
+    if(!workerUrl || typeof Worker!=='function')return;
+    if(openWorkers.size>=maxWorkers)throw Error('HOSTED_SNAPSHOT');
+    let worker;
+    try {worker=new Worker(workerUrl);} catch {return;}
+    openWorkers.add(worker);
+    let nextId=0, failure, retired;
+    const pending=new Map();
+    const close=(error=Error('HOSTED_SNAPSHOT'))=>{
+      worker.terminate();
+      openWorkers.delete(worker);
+      failure=error;
+      for(const task of pending.values())task.reject(error);
+    };
+    worker.onerror=event=>{event.preventDefault();close();};
+    worker.onmessageerror=()=>close();
+    worker.onmessage=({data:{id,error,result}})=>{
+      const task=pending.get(id);
+      if(task)error?task.reject(Error(error)):task.resolve(result);
+    };
+    function request(data,signal,transfer=[]) {
+      signal?.throwIfAborted();
+      if(failure)return Promise.reject(failure);
+      const id=++nextId;
+      let stop;
+      return new Promise((resolve,reject)=>{
+        stop=()=>reject(signal.reason);
+        signal?.addEventListener('abort',stop,{once:true});
+        pending.set(id,{resolve,reject});
+        worker.postMessage({...data,id},transfer);
+      }).finally(()=>{
+        signal?.removeEventListener('abort',stop);
+        pending.delete(id);
+        if(retired && !pending.size)close();
+      });
+    }
+    function retire() {
+      retired=true;
+      if(!pending.size)close();
+    }
+    return {request,close,retire,failed:()=>!!failure};
+  }
+
+  async function parseSnapshot(body,archive,signal,deadline,rangeBytes) {
+    const worker=openWorker();
+    if(worker) {
+      let ready=false;
+      try {
+        await worker.request({},signal);
+        ready=true;
+        const metadata=await worker.request({body,archive,rangeBytes},signal,[body]);
+        signal.throwIfAborted();
+        if(performance.now()>=deadline)throw timeoutError();
+        workers.set(metadata,worker);
+        return metadata;
+      } catch(error) {
+        worker.close();
+        signal.throwIfAborted();
+        if(ready && error.name!=='DataCloneError')throw error;
+      }
+    }
+    const index=await readJson(body,archive,signal,rangeBytes);
+    if(performance.now()>=deadline)throw timeoutError();
+    return validate(index,now());
+  }
+
   async function readSnapshot(target, archive, signal, deadline) {
     const published=target===publicCatalog;
     const options={method:'GET',mode:published?'cors':'same-origin',credentials:published?'omit':'same-origin',
@@ -164,22 +265,25 @@
       }
       rangeBytes=total;
     }
-    const index=await readJson(response.body,archive,signal,rangeBytes);
-    if(performance.now()>=deadline)throw timeoutError();
-    if(!object(index) || index.schema!==1 || index.source!=='OSV' || index.coverage!=='npm-ecosystem' ||
-      index.ecosystem!=='npm' || !seconds(index.published) || !seconds(index.expires) ||
-      index.expires<=index.published || index.published>now() || !Number.isSafeInteger(index.rows) ||
-      index.rows<1 || !object(index.packages))throw Error('HOSTED_SNAPSHOT');
-    let rows=0;
-    for(const entries of Object.values(index.packages)) {
-      if(!Array.isArray(entries) || !entries.length)throw Error('HOSTED_SNAPSHOT');
-      rows+=entries.length;
+    let index;
+    try {
+      index=await parseSnapshot(response.body,archive,signal,deadline,rangeBytes);
+      signal.throwIfAborted();
+    } catch(error) {
+      cancel(response.body);
+      throw error;
     }
-    if(rows!==index.rows)throw Error('HOSTED_SNAPSHOT');
-    signal.throwIfAborted();
-    if(performance.now()>=deadline)throw timeoutError();
+    if(performance.now()>=deadline) {
+      workers.get(index)?.close();
+      throw timeoutError();
+    }
+    return trust(index);
+  }
+
+  function trust(index) {
     Object.defineProperty(index,'fresh',{get:()=>index.published<=now() && now()<index.expires});
-    known.add(index);return index;
+    known.add(index);
+    return index;
   }
   // OSV compares prerelease versions by precedence, including a prerelease before a stable fix.
   const less=(a,b)=>treeSemver.satisfies(a,'<'+b,{includePrerelease:true});
@@ -246,6 +350,24 @@
       ...LabSeverity.rating({severity: entry.severity}),
     };
   }
+  async function checkAsync(index,rows,records,signal) {
+    const worker=workers.get(index);
+    if(!worker)return check(index,rows,records,signal);
+    const inputs=rows.map(({name,version,localOnly,publicOrigin})=>({name,version,localOnly,publicOrigin}));
+    const {checked,findings}=await worker.request({inputs,english:Lab.t(false,true)},signal);
+    signal?.throwIfAborted();
+    for(const [i, row] of rows.entries()) {
+      const {reason,...result}=checked[i];
+      if(reason===undefined)delete row.reason;
+      else row.reason=reason;
+      Object.assign(row,result);
+    }
+    for(const [id,finding] of findings) {
+      const prior=records.get(id);
+      records.set(id,prior?LabSeverity.sorted([prior,finding])[0]:finding);
+    }
+  }
+
   function check(index,rows,records,signal) {
     if(!known.has(index))throw Error('HOSTED_SNAPSHOT');
     const {t}=Lab;
@@ -280,5 +402,26 @@
       else row.reason=t('В публичном снимке нет совпадения. Происхождение пакета не подтверждено.','The public snapshot returned no match. The package’s public identity is unconfirmed.');
     }
   }
-  window.LabHostedAudit={load,check};
+  if(typeof WorkerGlobalScope!=='undefined' && self instanceof WorkerGlobalScope) {
+    self.window=self;
+    importScripts('vendor/semver.js','severity.js');
+    let snapshot;
+    self.onmessage=async({data:{id,body,archive,rangeBytes,inputs,english}})=>{
+      try {
+        let result;
+        if(body) {
+          snapshot=trust(validate(await readJson(body,archive,new AbortController().signal,rangeBytes),now()));
+          result={published:snapshot.published,expires:snapshot.expires};
+        } else if(inputs) {
+          self.Lab={t:(ru,en)=>english?en:ru};
+          const records=new Map();
+          check(snapshot,inputs,records);
+          result={checked:inputs.map(({state,lookedUp,reason,ids})=>({state,lookedUp,reason,ids})),findings:[...records]};
+        }
+        self.postMessage({id,result});
+      } catch(error) {self.postMessage({id,error:error.message || 'HOSTED_SNAPSHOT'});}
+    };
+  } else {
+    window.LabHostedAudit={load,check:(index,...args)=>workers.has(index)?checkAsync(index,...args):check(index,...args)};
+  }
 })();

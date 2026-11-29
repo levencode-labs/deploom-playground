@@ -63,7 +63,11 @@
       const key = JSON.stringify([row.key,row.publicOrigin,index.fresh]);
       if (cache.has(key)) return cache.get(key);
       const records = new Map();
-      LabHostedAudit.check(index,[row],records);
+      try {await LabHostedAudit.check(index,[row],records);}
+      catch {
+        refreshAfter=Math.min(refreshAfter,Date.now()+60000);
+        return unknown(t('Не удалось загрузить снимок OSV с этого сайта.','The OSV snapshot could not be loaded from this site.'));
+      }
       const result = {
         state:row.publicOrigin ? row.state : 'unknown',
         publicOrigin:row.publicOrigin,entries:distinctFindings(records),

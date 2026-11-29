@@ -141,12 +141,15 @@
     let dateError, advisoryError, detailError;
     if(mode==='snapshot') {
       $('audit-status').textContent=t('Читаем снимок OSV и каталог выпусков…','Reading the OSV snapshot and release catalog…');
-      const [security,catalog]=await Promise.allSettled([LabHostedAudit.load(signal),LabRegistry.releases(signal)]);
+      const securityCheck=LabHostedAudit.load(signal).then(async index=>{
+        await LabHostedAudit.check(index,rows,records,signal);
+        return index;
+      });
+      const [security,catalog]=await Promise.allSettled([securityCheck,LabRegistry.releases(signal)]);
       if(active!==ctrl || gen!==generation)return;
       if(!signal.aborted) {
         if(security.status==='fulfilled') {
           const index=security.value;
-          LabHostedAudit.check(index,rows,records,signal);
           const date=new Date(index.published*1000).toISOString().slice(0,10);
           issues.push((index.fresh?t('Снимок OSV от ','OSV snapshot dated '):t('Срок действия снимка OSV истёк. Дата снимка — ','The OSV snapshot expired. Snapshot date: '))+date+'.');
         } else {
