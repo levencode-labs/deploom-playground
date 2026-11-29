@@ -1,14 +1,11 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {execFile}=require('node:child_process');
-const {readFile,mkdtemp,rm}=require('node:fs/promises');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {readFile}=require('node:fs/promises');
 const {createServer}=require('node:http');
-const {tmpdir}=require('node:os');
 const {join}=require('node:path');
-const {promisify}=require('node:util');
 const {gzipSync}=require('node:zlib');
-const run=promisify(execFile);
 
 const cases=['raw-200','identity-206','missing-range','wrong-range','short-body','double-gzip'];
 
@@ -66,16 +63,14 @@ test('Chromium requests the same-origin archive without HTTP compression and che
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   t.after(()=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections();}));
 
-  const chrome=process.env.PLAYGROUND_CHROME || 'google-chrome';
-  const version=await run(chrome,['--version'],{timeout:10000});
-  t.diagnostic(version.stdout.trim());
-  const profile=await mkdtemp(join(tmpdir(),'playground-chromium-'));
-  t.after(()=>rm(profile,{recursive:true,force:true}));
-  const args=['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check',
-    '--user-data-dir='+profile,'--dump-dom','--virtual-time-budget=12000','http://127.0.0.1:'+server.address().port+'/'];
-  const {stdout}=await run(chrome,args,{timeout:25000});
-  const rendered=stdout.match(/<pre id="result">([^<]+)<\/pre>/)?.[1];
-  const result=JSON.parse(rendered);
+  const executablePath=process.env.PLAYGROUND_CHROME || (process.platform==='linux' ? '/usr/bin/google-chrome' : undefined);
+  const browser=await chromium.launch({executablePath});
+  t.after(()=>browser.close());
+  t.diagnostic(browser.version());
+  const page=await browser.newPage();
+  await page.goto('http://127.0.0.1:'+server.address().port+'/');
+  await page.waitForFunction(()=>document.querySelector('#result').textContent!=='pending',null,{timeout:25000});
+  const result=JSON.parse(await page.locator('#result').textContent());
   t.diagnostic(JSON.stringify({result,requests}));
   assert.equal(result.doubleGzip,true);
   assert.deepEqual(requests.slice(1),cases.map(mode=>({mode,range:'bytes=0-16777215',encoding:'identity'})));
