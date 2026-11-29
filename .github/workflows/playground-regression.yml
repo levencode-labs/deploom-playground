@@ -2,6 +2,8 @@ name: Playground regression
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -10,7 +12,9 @@ jobs:
   test:
     name: Regression suite (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      TEST_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     strategy:
       fail-fast: false
       matrix:
@@ -18,25 +22,49 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ env.TEST_SHA }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.22.3'
           package-manager-cache: false
-      - name: Run the tracked Node tests on the pull request head
+      - name: Run the tracked Node tests on the event commit
         shell: bash
-        env:
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$PR_HEAD"
+          test "$(git rev-parse HEAD)" = "$TEST_SHA"
+          printf 'Testing commit %s\n' "$TEST_SHA"
           mapfile -d '' -t tests < <(git ls-files -z -- ':(glob)tests/**/*.test.js')
           test "${#tests[@]}" -gt 0
+          printf '%s\n' "${tests[@]}"
           node --test "${tests[@]}"
       - name: Check archive transport in Chromium
         if: runner.os == 'Linux'
         run: node --test tests/hosted-audit.browser.cjs
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.3'
+      - name: Check the Python OSV snapshot builder
+        run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run standalone browser and replay fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture_tools="$RUNNER_TEMP/playground-fixture-tools"
+          npm install --prefix "$fixture_tools" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          export PLAYWRIGHT_MODULE="$fixture_tools/node_modules/playwright"
+          node "$PLAYWRIGHT_MODULE/cli.js" install chromium --only-shell
+          mapfile -d '' -t fixtures < <(git ls-files -z -- ':(glob)tests/*.cjs' ':(exclude)tests/hosted-audit.browser.cjs')
+          test "${#fixtures[@]}" -gt 0
+          printf '%s\n' "${fixtures[@]}"
+          node --test --test-concurrency=1 "${fixtures[@]}"
+      - name: Build the fixed webpack merge fixture
+        shell: bash
+        working-directory: tests/fixtures/webpack-css
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund --strict-peer-deps
+          node verify.cjs
 
   gate:
     name: Playground regression gate
