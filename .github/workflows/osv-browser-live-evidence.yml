@@ -54,20 +54,25 @@ jobs:
             }
             await probe(name,'same-origin');
             await probe(publicArchive,'cors');
-            let blockedPublic=0;
+            let blockedPublic=0, offline=true;
             const profile={location};
             install(profile,(target,options)=>{
-              if(target===publicArchive){blockedPublic++;return Promise.reject(Error('Public fallback is offline in this check'));}
+              if(offline && target===publicArchive){blockedPublic++;return Promise.reject(Error('Public fallback is offline in this check'));}
               return observed(target,options);
             });
-            try {
-              const snapshot=await profile.LabHostedAudit.load(undefined,{publicTree:true});
-              const records=new Map(), row={name:'nth-check',version:'1.0.2',publicOrigin:true};
-              profile.LabHostedAudit.check(snapshot,[row],records);
-              result.snapshot={published:new Date(snapshot.published*1000).toISOString(),fresh:snapshot.fresh,
-                verdict:row.state,findings:[...records.values()].map(({id,level})=>({id,level}))};
-            } catch(error){result.snapshot={error:error.message};}
+            async function lookup() {
+              try {
+                const snapshot=await profile.LabHostedAudit.load(undefined,{publicTree:true});
+                const records=new Map(), row={name:'nth-check',version:'1.0.2',publicOrigin:true};
+                profile.LabHostedAudit.check(snapshot,[row],records);
+                return {published:new Date(snapshot.published*1000).toISOString(),fresh:snapshot.fresh,
+                  verdict:row.state,findings:[...records.values()].map(({id,level})=>({id,level}))};
+              } catch(error){return {error:error.message};}
+            }
+            result.sameOrigin=await lookup();
             result.blockedPublic=blockedPublic;
+            offline=false;
+            result.normal=await lookup();
             return result;
           }
           
@@ -124,11 +129,14 @@ jobs:
                 '\nconst LabSeverity=window.LabSeverity; const install=(window,fetch)=>{'+source+'}; return ('+receipts.toString()+')(); })()';
               const result=await evaluate(expression);
               console.log(JSON.stringify(result,null,2));
-              if(!result.snapshot.fresh || result.snapshot.verdict!=='found' || !result.snapshot.findings.length || result.blockedPublic)process.exitCode=1;
+              const high=snapshot=>snapshot.findings?.some(({id,level})=>id==='GHSA-rp65-9cf3-cjxr' && level==='High');
+              const local=result.sameOrigin, normal=result.normal;
+              if(!high(local) || local.verdict!==(local.fresh?'found':'unknown') || result.blockedPublic!==(local.fresh?0:1) ||
+                !high(normal) || !normal.fresh || normal.verdict!=='found')process.exitCode=1;
             } finally {
               socket?.close();
               if(browser.exitCode===null){const ended=once(browser,'exit');browser.kill();await ended;}
-              await rm(profile,{recursive:true,force:true});
+              await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});
             }
           })().catch(error=>{console.error(error);process.exitCode=1;});
           NODE
