@@ -38,9 +38,6 @@ jobs:
           test "${#tests[@]}" -gt 0
           printf '%s\n' "${tests[@]}"
           node --test "${tests[@]}"
-      - name: Check archive transport in Chromium
-        if: runner.os == 'Linux'
-        run: node --test tests/hosted-audit.browser.cjs
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.14.10'
@@ -54,7 +51,7 @@ jobs:
           npm install --prefix "$fixture_tools" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.65.1
           export PLAYWRIGHT_MODULE="$fixture_tools/node_modules/playwright"
           node "$PLAYWRIGHT_MODULE/cli.js" install chromium --only-shell
-          mapfile -d '' -t fixtures < <(git ls-files -z -- ':(glob)tests/*.cjs' ':(exclude)tests/hosted-audit.browser.cjs')
+          mapfile -d '' -t fixtures < <(git ls-files -z -- ':(glob)tests/*.cjs')
           test "${#fixtures[@]}" -gt 0
           printf '%s\n' "${fixtures[@]}"
           node --test --test-concurrency=1 "${fixtures[@]}"
