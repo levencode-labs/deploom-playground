@@ -34,7 +34,15 @@ async function browserPage(t) {
     window.clock=now*1000;
     Date.now=()=>window.clock ?? realNow();
     window.workers=[];
+    window.heldChecks=[];
     window.Worker=class extends Worker {
+      set onmessage(handler) {
+        super.onmessage=event=>{
+          if(window.holdChecks && event.data.result?.checked) {
+            window.heldChecks.push({states:event.data.result.checked.map(row=>row.state),deliver:()=>handler.call(this,event)});
+          } else handler.call(this,event);
+        };
+      }
       constructor(...args) {
         super(...args);
         window.workers.push(this);
@@ -103,6 +111,69 @@ test('the hosted project audit publishes expired checks as unknown after the rel
   assert.equal(await source.getAttribute('href'),'https://osv.dev/vulnerability/RETAINED-HIGH');
   assert.match(await finding.innerText(),/High/i);
   assert.match(await page.locator('#unknown-rows').textContent(),/Unconfirmed copy origin/);
+  assert.deepEqual(errors,[]);
+});
+
+test('tree and package audits treat Worker messages delivered after expiry as unknown',async t=>{
+  const page=await browserPage(t);
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.pathname==='/audit-data/osv-npm-v1.json')return route.fulfill({json:old});
+    if(url.pathname==='/audit-data/osv-npm-v1.json.gz') {
+      return route.fulfill({contentType:'application/gzip',body:gzipSync(JSON.stringify(old))});
+    }
+    return files(route,url,{hosted:true});
+  });
+  const deliver=()=>page.evaluate(expiry=>{
+    window.clock=(expiry+1)*1000;
+    for(const check of window.heldChecks)check.deliver();
+    return window.heldChecks.flatMap(check=>check.states);
+  },old.expires);
+
+  await page.goto(site+'/tree.html?lang=en');
+  await page.evaluate(packs=>{
+    window.holdChecks=true;
+    const map=LabTreeAdvisories.forLock(packs);
+    window.delayedLookups=Promise.all(['node_modules/safe','node_modules/pkg','node_modules/nested/node_modules/pkg']
+      .map(path=>map.lookup(path)));
+  },oldPackages);
+  await page.waitForFunction(()=>window.heldChecks.length===3);
+  assert.deepEqual((await deliver()).sort(),['empty','found','found']);
+  const tree=await page.evaluate(()=>window.delayedLookups);
+  assert.ok(tree.every(result=>result.state==='unknown' && result.source==='OSV · '+date(old.published) &&
+    /The OSV snapshot has expired/.test(result.reason)));
+  assert.deepEqual(tree.map(result=>result.entries.map(entry=>[entry.id,entry.level])),
+    [[],[['RETAINED-HIGH','High']],[['RETAINED-HIGH','High']]]);
+  assert.match(tree[2].reason,/public origin is unconfirmed/);
+
+  const file=(name,data)=>({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+  for(const [name,workerState] of [['safe','empty'],['pkg','found']]) {
+    await page.goto(site+'/advisories.html?lang=en');
+    await page.locator('#shared-manifest').setInputFiles(file('package.json',manifest));
+    await page.locator('#shared-lock').setInputFiles(file('package-lock.json',{name:manifest.name,lockfileVersion:3,packages:oldPackages}));
+    await page.locator('#query-button').waitFor();
+    await page.evaluate(()=>{window.holdChecks=true;});
+    await page.locator('#package').fill(name);
+    await page.locator('#version').fill('1.0.0');
+    await page.locator('#query-button').click();
+    await page.waitForFunction(()=>window.heldChecks.length===1);
+    assert.deepEqual(await deliver(),[workerState]);
+    const status=page.locator('#query-status');
+    await status.getByText(/The OSV snapshot has expired/).waitFor();
+    assert.match(await status.innerText(),new RegExp(date(old.published)));
+    assert.doesNotMatch(await status.innerText(),/No known advisories/);
+    const finding=page.locator('#advisories > li > details');
+    assert.equal(await finding.count(),name==='pkg' ? 1 : 0);
+    if(name==='pkg') {
+      assert.match(await finding.innerText(),/High/i);
+      await finding.locator('summary').click();
+      const source=finding.getByRole('link',{name:'Open source advisory'});
+      await source.waitFor();
+      assert.equal(await source.getAttribute('href'),'https://osv.dev/vulnerability/RETAINED-HIGH');
+    }
+  }
   assert.deepEqual(errors,[]);
 });
 

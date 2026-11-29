@@ -17,6 +17,7 @@
   const maxArchiveBytes=16*1024*1024, maxJsonBytes=128*1024*1024;
   const sizeError=()=>Error('HOSTED_SNAPSHOT_SIZE');
   const timeoutError=()=>Error('HOSTED_SNAPSHOT_TIMEOUT');
+  const expiredReason=t=>t('Срок действия снимка OSV истёк.','The OSV snapshot has expired.');
   const cancel=stream=>{if(stream)void stream.cancel().catch(()=>{});};
 
   function cachedSnapshot(source) {
@@ -362,11 +363,17 @@
     const inputs=rows.map(({name,version,localOnly,publicOrigin})=>({name,version,localOnly,publicOrigin}));
     const {checked,findings}=await worker.request({inputs,english:Lab.t(false,true)},signal);
     signal?.throwIfAborted();
+    const expired=index.fresh ? '' : expiredReason(Lab.t);
     for(const [i, row] of rows.entries()) {
       const {reason,...result}=checked[i];
       if(reason===undefined)delete row.reason;
       else row.reason=reason;
       Object.assign(row,result);
+      if(expired && row.lookedUp) {
+        row.lookedUp=false;
+        row.state='unknown';
+        row.reason=reason ? expired+' '+reason : expired;
+      }
     }
     for(const [id,finding] of findings) {
       const prior=records.get(id);
@@ -406,7 +413,7 @@
       for(const id of matched)unresolved.delete(id);
       row.ids=[...matched];
       row.lookedUp=index.fresh;
-      if(!index.fresh)row.reason=t('Срок действия снимка OSV истёк.','The OSV snapshot has expired.');
+      if(!row.lookedUp)row.reason=expiredReason(t);
       else if(unresolved.size)row.reason=t('Для части записей OSV не удалось проверить диапазон версий.','Some OSV version ranges could not be evaluated.');
       else if(matched.size)row.state='found';
       else if(row.publicOrigin===true)row.state='empty';
