@@ -12,7 +12,7 @@ const browser={AbortController,DecompressionStream,Response,TextDecoder,Readable
 function context(fetch,overrides={}) {
   const ctx=vm.createContext({...browser,Lab:{t:(_,en)=>en},setTimeout,clearTimeout,fetch,...overrides});
   ctx.window=ctx;
-  for(const script of ['vendor/semver.js','severity.js','hosted-audit.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',script),'utf8'),ctx,{filename:script});
+  for(const script of ['vendor/semver.js','vendor/cvss4.js','severity.js','hosted-audit.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',script),'utf8'),ctx,{filename:script});
   return ctx.LabHostedAudit;
 }
 function model(data) {
@@ -113,10 +113,13 @@ test('legacy inline advisory fields stay usable; a missing publication date is n
 
 test('hosted findings retain standard CVSS scores as well as legacy severity labels',async()=>{
   const scores=[{type:'CVSS_V3',score:'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'}];
+  const vector4='CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N';
   const packages={
     scores:[{...advisory('SCORES',[{introduced:'0'}]),severity:null,severityScores:scores}],
     both:[{...advisory('BOTH',[{introduced:'0'}]),severity:'CRITICAL',severityScores:scores}],
     legacy:[advisory('LEGACY',[{introduced:'0'}])],
+    version4:[{...advisory('VERSION4',[{introduced:'0'}]),severity:null,
+      severityScores:[{type:'CVSS_V4',score:vector4}]}],
     unsupported:[{...advisory('UNSUPPORTED',[{introduced:'0'}]),severity:null,
       severityScores:[{type:'CVSS_V4',score:'CVSS:4.0/invalid'}]}],
   };
@@ -125,6 +128,10 @@ test('hosted findings retain standard CVSS scores as well as legacy severity lab
   assert.deepEqual(['SCORES','BOTH','LEGACY','UNSUPPORTED'].map(id=>{
     const {level,score}=records.get(id);return {level,score};
   }),[{level:'Critical',score:9.8},{level:'Critical',score:9.8},{level:'High',score:null},{level:'Unknown',score:null}]);
+  const finding4=records.get('VERSION4');
+  assert.equal(finding4.level,'Medium');assert.equal(finding4.score,6.3);
+  assert.equal(finding4.scoreVector,vector4);assert.equal(finding4.scoreVersion,'4.0');
+  assert.equal(finding4.scoreNomenclature,'CVSS-B');
   assert.equal(db.requests.length,1);
 });
 
@@ -142,7 +149,7 @@ test('the packed hosted export is a fixed same-origin fallback for a missing pla
       }}));
     }});
     ctx.window=ctx;
-    for(const s of ['vendor/semver.js','severity.js','hosted-audit.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',s),'utf8'),ctx);
+    for(const s of ['vendor/semver.js','vendor/cvss4.js','severity.js','hosted-audit.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',s),'utf8'),ctx);
     const index=await ctx.LabHostedAudit.load(), results=new Map();
     ctx.LabHostedAudit.check(index,[row('pkg','1.0.0')],results);
     assert.equal(results.get('A').summary,'Title');

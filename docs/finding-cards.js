@@ -66,7 +66,10 @@
         const value = element('dd'); value.append(modified);
         meta.append(element('dt',t('Обновлено источником','Updated by source')),value);
       }
-      if (Number.isFinite(item.score)) metadataLine(meta,'CVSS',item.score.toFixed(1));
+      if (Number.isFinite(item.score)) {
+        metadataLine(meta,item.scoreVersion ? 'CVSS v'+item.scoreVersion+' · '+item.scoreNomenclature : 'CVSS',item.score.toFixed(1));
+        if (item.scoreVector) metadataLine(meta,t('Вектор CVSS','CVSS vector'),item.scoreVector);
+      }
       body.append(meta);
       if (!availableTitle) {
         body.append(element('p',t('В загруженных данных нет названия этой записи.',

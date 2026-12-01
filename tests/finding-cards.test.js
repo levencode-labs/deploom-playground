@@ -18,7 +18,7 @@ function page() {
     LabFindingPaths:{render(node,options){graphCalls.push(options);}}
   });
   context.window=context;
-  for(const file of ['audit-model.js','severity.js','finding-cards.js']) {
+  for(const file of ['audit-model.js','vendor/cvss4.js','severity.js','finding-cards.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',file),'utf8'),context,{filename:file});
   }
   return {cards:context.LabFindingCards,graphCalls};
@@ -48,4 +48,13 @@ test('old metadata does not use an identifier as a title or a different date as 
   const detail=cards.card({...item,summary:'',published:null},[row],{},'snapshot').children[0];
   assert.match(text(detail),/Advisory for fixture/);assert.match(text(detail),/Publication date unavailable/);
   assert.doesNotMatch(text(detail),/2026|GHSA-test/);
+});
+
+test('CVSS 4.0 score disclosures show the complete vector and assessed metric groups',()=>{
+  const {cards}=page();
+  const scoreVector='CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N';
+  const detail=cards.card({...item,score:6.3,scoreVersion:'4.0',scoreNomenclature:'CVSS-B',scoreVector},[row],{},'osv').children[0];
+  detail.open=true;detail.listeners.toggle();
+  assert.match(text(detail),/CVSS v4\.0 · CVSS-B.*6\.3.*CVSS vector/);
+  assert.ok(text(detail).includes(scoreVector));
 });

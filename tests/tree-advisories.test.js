@@ -22,7 +22,7 @@ function fixture(data, {fetch=()=>new Response(JSON.stringify(data)),...globals}
     },...globals});
   context.window=context;
   const files=['vendor/semver.js','vendor/js-yaml.min.js','vendor/yarn-classic.js','yarn-lock.js','lock-graph.js',
-    'severity.js','audit-model.js','hosted-audit.js','tree-advisories.js'];
+    'vendor/cvss4.js','severity.js','audit-model.js','hosted-audit.js','tree-advisories.js'];
   for (const file of files) vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',file),'utf8'),context,{filename:file});
   return {requests,forLock:context.LabTreeAdvisories.forLock,read:context.LabYarn.read};
 }

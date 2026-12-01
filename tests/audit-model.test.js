@@ -9,7 +9,7 @@ function model(fetch) {
   const ctx=vm.createContext({URL,fetch,AbortController,DOMException,setTimeout,clearTimeout,
     document:{createElement:()=>({}),querySelector:()=>null},Lab:{t:(_,en)=>en}});
   ctx.window=ctx;
-  for(const file of ['vendor/semver.js','registry.js','severity.js','lock-graph.js','audit-model.js']) {
+  for(const file of ['vendor/semver.js','registry.js','vendor/cvss4.js','severity.js','lock-graph.js','audit-model.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs',file),'utf8'),ctx,{filename:file});
   }
   return ctx.window.LabAudit;
