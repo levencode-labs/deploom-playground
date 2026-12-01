@@ -11,6 +11,22 @@ from build_hosted_osv import build_index, publish
 
 
 class HostedOsvBuildTest(unittest.TestCase):
+    def test_cvss4_global_and_affected_vectors_are_preserved_exactly(self):
+        global_score = [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"}]
+        affected_score = [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}]
+        raw = io.BytesIO()
+        with ZipFile(raw, "w") as archive:
+            archive.writestr("CVSS4.json", json.dumps({
+                "id": "CVSS4", "severity": global_score, "affected": [
+                    {"package": {"ecosystem": "npm", "name": "one"}},
+                    {"package": {"ecosystem": "npm", "name": "two"}, "severity": affected_score},
+                ],
+            }))
+        index = build_index(raw, 1_795_230_000)
+        self.assertEqual(index["packages"]["one"][0]["severityScores"], global_score)
+        self.assertEqual(index["packages"]["two"][0]["severityScores"], affected_score)
+        self.assertIsNone(index["packages"]["one"][0]["severity"])
+
     def test_retains_standard_and_package_specific_severity_scores(self):
         critical = [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]
         high = [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}]

@@ -9,16 +9,18 @@ const {join}=require('node:path');
 const {gzipSync}=require('node:zlib');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
-const scripts=['vendor/semver.js','severity.js','hosted-audit.js'];
+const scripts=['vendor/semver.js','vendor/cvss4.js','severity.js','hosted-audit.js'];
 const html='<!doctype html><meta charset="utf-8"><script>window.Lab={t:(_,en)=>en}</script>'+
   scripts.map(name=>'<script src="'+name+'"></script>').join('');
 const scriptBytes=new Map(scripts.map(name=>[name,readFileSync(join(__dirname,'../docs',name))]));
 const now=Math.floor(Date.now()/1000);
 const document={schema:1,source:'OSV',coverage:'npm-ecosystem',ecosystem:'npm',published:now-60,expires:now+3600,
-  rows:1,packages:{pkg:[{id:'WORKER-POSITIVE',severity:null,versions:['1.0.0'],ranges:[],
-    severityScores:[{type:'CVSS_V3',score:'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'}]}]}};
+  rows:2,packages:{pkg:[{id:'WORKER-POSITIVE',severity:null,versions:['1.0.0'],ranges:[],
+    severityScores:[{type:'CVSS_V3',score:'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'}]}],
+    cvss4:[{id:'WORKER-CVSS4',severity:null,versions:['1.0.0'],ranges:[],
+      severityScores:[{type:'CVSS_V4',score:'CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N'}]}]}};
 const packed=gzipSync(JSON.stringify(document));
-const malformed=gzipSync(JSON.stringify({...document,rows:2}));
+const malformed=gzipSync(JSON.stringify({...document,rows:3}));
 
 test('Chromium worker validates, cancels its stream, and retries without an incomplete index',async t=>{
   const requests=[];
@@ -127,6 +129,13 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
     await LabHostedAudit.check(index,rows,findings);
     const {level,score}=findings.get('WORKER-POSITIVE');
     if(level!=='Critical' || score!==9.8)throw Error('The hosted reader lost the standard CVSS score');
+    const records4=new Map();
+    await LabHostedAudit.check(index,[{name:'cvss4',version:'1.0.0',publicOrigin:true}],records4);
+    const result4=records4.get('WORKER-CVSS4');
+    if(result4?.level!=='Medium' || result4?.score!==6.3 || result4?.scoreNomenclature!=='CVSS-B' ||
+      result4?.scoreVector!=='CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N') {
+      throw Error('The hosted reader lost the CVSS 4.0 score or its vector');
+    }
     return {fresh:index.fresh,sameIndex,states:rows.map(row=>row.state),ids:[...findings.keys()],cancelled,transfers:window.transfers};
   });
   assert.deepEqual(await check(),{fresh:true,sameIndex:true,states:['found','empty','unknown'],ids:['WORKER-POSITIVE'],cancelled:true,transfers:2});

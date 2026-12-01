@@ -1,13 +1,21 @@
 'use strict';
 (() => {
+  const cvss4 = typeof module==='object' && module.exports ? require('./vendor/cvss4.js') : globalThis.LabCvss4;
   function rating(entry) {
     const label = String(entry.database_specific?.severity || (typeof entry.severity==='string'?entry.severity:'')).toUpperCase();
     const published = {CRITICAL:'Critical',HIGH:'High',MODERATE:'Medium',MEDIUM:'Medium',LOW:'Low',NONE:'None'}[label];
     const scores = [];
+    const vectors4 = [];
     for (const s of Array.isArray(entry.severity) ? entry.severity : []) {
       const value = String(s?.score ?? '');
       if (/^(?:10(?:\.0)?|[0-9](?:\.\d)?)$/.test(value)) scores.push(Number(value));
-      else if (/^CVSS:3\.[01]\//.test(value)) {
+      else if (value.startsWith('CVSS:4.0/')) {
+        const score=cvss4?.score(value);
+        if (typeof score==='number') {
+          scores.push(score);
+          vectors4.push({score,scoreVector:value,scoreVersion:'4.0',scoreNomenclature:cvss4.nomenclature(value)});
+        }
+      } else if (/^CVSS:3\.[01]\//.test(value)) {
         const m = Object.fromEntries(value.split('/').slice(1).map(part => part.split(':')));
         const changed = m.S==='C';
         if (!changed && m.S!=='U') continue;
@@ -26,16 +34,19 @@
     if (typeof value==='number' && value>=0 && value<=10) scores.push(value);
     const score=scores.length ? Math.max(...scores) : null;
     const level=published || (score===null?'Unknown':score>=9?'Critical':score>=7?'High':score>=4?'Medium':score>0?'Low':'None');
-    return {level,score};
+    const vector4=vectors4.find(vector=>vector.score===score);
+    return {level,score,...vector4};
   }
   function sorted(entries) {
     const order = {Critical:0,High:1,Medium:2,Low:3,None:4,Unknown:5};
     return [...entries].sort((a,b) => order[a.level]-order[b.level] || (b.score??-1)-(a.score??-1) || a.id.localeCompare(b.id));
   }
-  function badge({level,score}) {
+  function badge({level,score,scoreVector,scoreVersion,scoreNomenclature}) {
     const tag=document.createElement('strong');
     tag.className='severity-tag sev-'+level.toLowerCase();
-    tag.textContent=(level==='Unknown'?window.Lab.t('Нет оценки','Unrated'):level)+(score==null?'':' · '+score.toFixed(1));return tag;
+    tag.textContent=(level==='Unknown'?window.Lab.t('Нет оценки','Unrated'):level)+(score==null?'':' · '+score.toFixed(1));
+    if(scoreVector)tag.title='CVSS v'+scoreVersion+' · '+scoreNomenclature+' · '+scoreVector;
+    return tag;
   }
   const api = {rating,sorted,badge};
   if (typeof module==='object' && module.exports) module.exports=api;

@@ -423,7 +423,7 @@
   }
   if(typeof WorkerGlobalScope!=='undefined' && self instanceof WorkerGlobalScope) {
     self.window=self;
-    importScripts('vendor/semver.js','severity.js');
+    importScripts('vendor/semver.js','vendor/cvss4.js','severity.js');
     let snapshot;
     const operations=new Map();
     self.onmessage=async({data:{id,body,archive,rangeBytes,inputs,english,cancel}})=>{

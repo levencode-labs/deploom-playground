@@ -1,0 +1,2026 @@
+{
+  "source": "https://github.com/FIRSTdotorg/cvss-resources/tree/d766d0c8ab4368b67bf27dd0e411eb481f05fdbb/vectorFiles",
+  "selection": "All 270 macro-scores entries, and every 997th reference-scores entry (1-based); error scores map to null.",
+  "sourceHashes": {
+    "macro-scores": "b55926940d4fbb073a0d30a98d6983de93f4542209eee936a671713387f92213",
+    "reference-scores": "3b60f12899249bf8b48e01ff0aba451f052a836b22c6a3ffd880b7a5cc2fea4f"
+  },
+  "cases": [
+    {
+      "source": "macro-scores",
+      "line": 1,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 10
+    },
+    {
+      "source": "macro-scores",
+      "line": 2,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 3,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 4,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 10
+    },
+    {
+      "source": "macro-scores",
+      "line": 5,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 9.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 6,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 9.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 7,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 9.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 8,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 8.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 9,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 8.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 10,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 11,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 12,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 13,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 14,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 9
+    },
+    {
+      "source": "macro-scores",
+      "line": 15,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 8.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 16,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 17,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 8.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 18,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 7.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 19,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 20,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 21,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 22,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M",
+      "score": 9.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 23,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M",
+      "score": 8.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 24,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M",
+      "score": 8.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 25,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:M/AR:M",
+      "score": 9
+    },
+    {
+      "source": "macro-scores",
+      "line": 26,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:M/AR:M",
+      "score": 8
+    },
+    {
+      "source": "macro-scores",
+      "line": 27,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:M/AR:M",
+      "score": 6.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 28,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 29,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 30,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 8.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 31,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M",
+      "score": 9.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 32,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M",
+      "score": 8.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 33,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M",
+      "score": 7.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 34,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:M/AR:M",
+      "score": 8.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 35,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:M/AR:M",
+      "score": 7.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 36,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:M/AR:M",
+      "score": 5.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 37,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 38,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 39,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9
+    },
+    {
+      "source": "macro-scores",
+      "line": 40,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 9.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 41,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 8.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 42,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 8.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 43,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 8.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 44,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 7.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 45,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 6.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 46,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 47,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 48,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 49,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 50,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 8
+    },
+    {
+      "source": "macro-scores",
+      "line": 51,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 7
+    },
+    {
+      "source": "macro-scores",
+      "line": 52,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 8.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 53,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 7.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 54,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 5
+    },
+    {
+      "source": "macro-scores",
+      "line": 55,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 56,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 57,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 8.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 58,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 59,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M",
+      "score": 8.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 60,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M",
+      "score": 6.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 61,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:H/AR:M",
+      "score": 8
+    },
+    {
+      "source": "macro-scores",
+      "line": 62,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:H/AR:M",
+      "score": 7
+    },
+    {
+      "source": "macro-scores",
+      "line": 63,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:H/AR:M",
+      "score": 4.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 64,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 9.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 65,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 8.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 66,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 7.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 67,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M",
+      "score": 8.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 68,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M",
+      "score": 7.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 69,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M",
+      "score": 5.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 70,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:H/AR:M",
+      "score": 7
+    },
+    {
+      "source": "macro-scores",
+      "line": 71,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:H/AR:M",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 72,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:H/AR:M",
+      "score": 3
+    },
+    {
+      "source": "macro-scores",
+      "line": 73,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 74,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 75,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 76,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 7.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 77,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 6.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 78,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 5
+    },
+    {
+      "source": "macro-scores",
+      "line": 79,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 6.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 80,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 5.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 81,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 2.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 82,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 83,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 84,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 85,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 7.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 86,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 87,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 2.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 88,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 6.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 89,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 2.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 90,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 1.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 91,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 92,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 93,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 94,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 9.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 95,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 8.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 96,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 7.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 97,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 8.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 98,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 99,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 6.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 100,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 101,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 102,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 103,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 9
+    },
+    {
+      "source": "macro-scores",
+      "line": 104,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 105,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 6.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 106,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 7.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 107,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 6.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 108,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 109,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 110,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 8.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 111,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 8.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 112,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M",
+      "score": 8.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 113,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 114,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M",
+      "score": 6.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 115,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:M/AR:M",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 116,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:M/AR:M",
+      "score": 6.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 117,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:M/AR:M",
+      "score": 4.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 118,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 9
+    },
+    {
+      "source": "macro-scores",
+      "line": 119,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 7.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 120,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 7
+    },
+    {
+      "source": "macro-scores",
+      "line": 121,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M",
+      "score": 7.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 122,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M",
+      "score": 6.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 123,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M",
+      "score": 5.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 124,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:M/AR:M",
+      "score": 6.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 125,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:M/AR:M",
+      "score": 5.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 126,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:M/AR:M",
+      "score": 3
+    },
+    {
+      "source": "macro-scores",
+      "line": 127,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 128,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 129,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 130,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 8.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 131,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 132,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 5.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 133,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 7.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 134,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 5.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 135,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 136,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 137,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 138,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 6.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 139,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 140,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 5.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 141,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 4.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 142,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 6.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 143,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 5.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 144,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 2.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 145,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 8.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 146,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 7.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 147,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 6.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 148,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M",
+      "score": 7.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 149,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M",
+      "score": 5.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 150,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M",
+      "score": 5
+    },
+    {
+      "source": "macro-scores",
+      "line": 151,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:H/AR:M",
+      "score": 5.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 152,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:H/AR:M",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 153,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:H/AR:M",
+      "score": 2.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 154,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 7.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 155,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 6.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 156,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 5.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 157,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M",
+      "score": 5.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 158,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M",
+      "score": 5.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 159,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M",
+      "score": 2.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 160,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:H/AR:M",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 161,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:H/AR:M",
+      "score": 2.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 162,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:H/AR:M",
+      "score": 1.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 163,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 164,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7
+    },
+    {
+      "source": "macro-scores",
+      "line": 165,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 5.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 166,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 6.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 167,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 5.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 168,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 2.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 169,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 5.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 170,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 2.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 171,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 1.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 172,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 173,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 5.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 174,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 3
+    },
+    {
+      "source": "macro-scores",
+      "line": 175,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 5.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 176,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 2.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 177,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 1.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 178,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 2.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 179,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 1.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 180,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 0.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 181,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 9.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 182,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 183,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 184,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 8.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 185,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 186,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 5.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 187,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 7
+    },
+    {
+      "source": "macro-scores",
+      "line": 188,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 5.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 189,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 4
+    },
+    {
+      "source": "macro-scores",
+      "line": 190,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 191,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 192,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 6
+    },
+    {
+      "source": "macro-scores",
+      "line": 193,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 7.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 194,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 5.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 195,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 4.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 196,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 5.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 197,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 4.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 198,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 2
+    },
+    {
+      "source": "macro-scores",
+      "line": 199,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 8.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 200,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 7.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 201,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 5.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 202,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 203,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M",
+      "score": 6.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 204,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M",
+      "score": 3.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 205,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:M/AR:M",
+      "score": 5.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 206,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:M/AR:M",
+      "score": 4
+    },
+    {
+      "source": "macro-scores",
+      "line": 207,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:M/AR:M",
+      "score": 2.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 208,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 209,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 5.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 210,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M/MSI:S/MSA:S",
+      "score": 5
+    },
+    {
+      "source": "macro-scores",
+      "line": 211,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:M/AR:M",
+      "score": 5.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 212,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:M/AR:M",
+      "score": 4
+    },
+    {
+      "source": "macro-scores",
+      "line": 213,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:M/AR:M",
+      "score": 2
+    },
+    {
+      "source": "macro-scores",
+      "line": 214,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:M/AR:M",
+      "score": 4.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 215,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:M/AR:M",
+      "score": 2.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 216,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:M/AR:M",
+      "score": 1.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 217,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 8.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 218,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 219,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 6.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 220,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 7.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 221,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 5.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 222,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 4.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 223,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 5.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 224,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 3.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 225,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 1.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 226,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 227,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 5.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 228,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 4
+    },
+    {
+      "source": "macro-scores",
+      "line": 229,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 6.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 230,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 4.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 231,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 2
+    },
+    {
+      "source": "macro-scores",
+      "line": 232,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 4.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 233,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 1.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 234,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 0.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 235,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 7.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 236,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 5.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 237,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 5.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 238,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M",
+      "score": 5.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 239,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M",
+      "score": 4.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 240,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M",
+      "score": 1.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 241,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:H/AR:M",
+      "score": 3.6
+    },
+    {
+      "source": "macro-scores",
+      "line": 242,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:H/AR:M",
+      "score": 1.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 243,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:H/AR:M",
+      "score": 0.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 244,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 5.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 245,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 4.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 246,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M/MSI:S/MSA:S",
+      "score": 2.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 247,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:A/CR:M/IR:H/AR:M",
+      "score": 5.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 248,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:M/IR:H/AR:M",
+      "score": 1.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 249,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:H/SI:H/SA:H/E:U/CR:M/IR:H/AR:M",
+      "score": 0.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 250,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:A/CR:M/IR:H/AR:M",
+      "score": 1.8
+    },
+    {
+      "source": "macro-scores",
+      "line": 251,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:P/CR:M/IR:H/AR:M",
+      "score": 0.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 252,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:L/SI:L/SA:L/E:U/CR:M/IR:H/AR:M",
+      "score": 0.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 253,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 6.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 254,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 5.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 255,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 2
+    },
+    {
+      "source": "macro-scores",
+      "line": 256,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 4.7
+    },
+    {
+      "source": "macro-scores",
+      "line": 257,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 2.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 258,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 1.1
+    },
+    {
+      "source": "macro-scores",
+      "line": 259,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 2.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 260,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 0.9
+    },
+    {
+      "source": "macro-scores",
+      "line": 261,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 0.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 262,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 5.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 263,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 2.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 264,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H/MSI:S/MSA:S",
+      "score": 1.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 265,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:A/CR:H/IR:H/AR:H",
+      "score": 2.4
+    },
+    {
+      "source": "macro-scores",
+      "line": 266,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:P/CR:H/IR:H/AR:H",
+      "score": 1.2
+    },
+    {
+      "source": "macro-scores",
+      "line": 267,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:U/CR:H/IR:H/AR:H",
+      "score": 0.5
+    },
+    {
+      "source": "macro-scores",
+      "line": 268,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:A/CR:H/IR:H/AR:H",
+      "score": 1
+    },
+    {
+      "source": "macro-scores",
+      "line": 269,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:H/IR:H/AR:H",
+      "score": 0.3
+    },
+    {
+      "source": "macro-scores",
+      "line": 270,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:U/CR:H/IR:H/AR:H",
+      "score": 0.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 997,
+      "vector": "CVSS:4.0/AV:D/AC:H/AT:P/PR:L/UI:A/VC:H/VI:H/VA:N/SC:L/SI:L/SA:L",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 1994,
+      "vector": "AV:P/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:H/SI:L/SA:L",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 2991,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:L/UI:P/VC:N/VI:H/VA:L/SC:G/SI:L/SA:N",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 3988,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:H/ui:A/VC:N/VI:N/VA:L/SC:L/SI:H/SA:H",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 4985,
+      "vector": "AV:L/AC:H/AT:N/PR:N/UI:N/VC:N/VI:L/VA:H/SC:H/SI:L/SA:H",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 5982,
+      "vector": "CVSS:4.0/AV:P/AC:L/:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:H",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 6979,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:/VC:N/VI:N/VA:L/SC:H/SI:N/SA:N",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 7976,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:L/UI:P/VC:N/VI:L/VA:S/SC:H/SI:L/SA:L/E:A",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 8973,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:N/UI:N/VC:H/VA:L/SC:N/SI:H/SA:L/E:U",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 9970,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:L/SI:L/SA:N/E:V",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 10967,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:L/UI:P/VC:H/VI:N/VA:H/SC:L/si:H/SA:N/E:A",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 11964,
+      "vector": "AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:N/SC:L/SI:H/SA:L/E:A",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 12961,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:L/VI:H/VA:L/:L/SI:N/SA:N/E:X",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 13958,
+      "vector": "CVSS:4.0/AV:A/AC:/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:H/SA:N/E:U",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 14955,
+      "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:N/SA:H/CR:X/IR:M/AR:L/MAV:L/MAC:H/MAT:P/MPR:K/MUI:P/MVC:X/MVI:H/MVA:N/MSC:L/MSI:H/MSA:H",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 15952,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:H/UI:A/VC:L/VI:H/VA:N/SC:H/SI:L/SA:H/CR:H/IR:H/AR:L/MAV:L/MAC:X/MAT:N/MPR:X/MUI:A/MVC:L/MVI:X/MVA:X/MSC:N/MSI:42/MSA:S",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 16949,
+      "vector": "AV:P/AC:H/AT:N/PR:H/UI:A/VC:H/VI:H/VA:H/SC:L/SI:H/SA:H/CR:M/IR:H/AR:M/MAV:L/MAC:L/MAT:P/MPR:L/MUI:X/MVC:X/MVI:L/MVA:H/MSC:X/MSI:S/MSA:L",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 17946,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:P/:L/UI:P/VC:H/VI:L/VA:N/SC:L/SI:N/SA:N/CR:X/IR:H/AR:M/MAV:N/MAC:H/MAT:N/MPR:H/MUI:N/MVC:N/MVI:L/MVA:N/MSC:N/MSI:N/MSA:H",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 18943,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:N/PR:H/UI:A/VC:L/VI:H/VA:L/SC:H/SI:L/SA:/CR:M/IR:X/AR:X/MAV:A/MAC:H/MAT:N/MPR:N/MUI:X/MVC:H/MVI:X/MVA:H/MSC:L/MSI:H/MSA:N",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 19940,
+      "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:A/VC:H/VI:H/VA:N/SC:H/SI:L/SA:N/S:P/AU:D/R:X/V:C/RE:M/U:Green",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 20937,
+      "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/VC:H/VI:L/VA:N/SC:L/SI:H/SA:L/S:P/AU:Y/R:I/V:X/RE:L/U:Red",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 21934,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:R/SI:H/SA:H/S:X/AU:X/R:U/V:X/RE:H/U:Red",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 22931,
+      "vector": "AV:P/AC:H/AT:N/PR:N/UI:A/VC:N/VI:N/VA:L/SC:H/SI:N/SA:H/S:N/AU:Y/R:A/V:D/RE:H/U:Clear",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 23928,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:P/VC:H/VI:N/:N/SC:L/SI:N/SA:H/S:P/AU:X/R:I/V:C/RE:H/U:Amber",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 24925,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:H/SI:/SA:L/S:X/AU:X/R:U/V:X/RE:H/U:Red",
+      "score": null
+    },
+    {
+      "source": "reference-scores",
+      "line": 25922,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:H/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:L/MAV:A/MAC:H/MAT:P/MPR:X/MUI:P/MVC:H/MVI:L/MVA:N/MSC:N/MSI:X/MSA:N/S:N/AU:N/R:A/V:D/RE:X/U:Amber",
+      "score": 0.5
+    },
+    {
+      "source": "reference-scores",
+      "line": 26919,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:L/SC:H/SI:L/SA:N/E:X/CR:M/IR:H/AR:H/MAV:N/MAC:H/MAT:P/MPR:X/MUI:P/MVC:X/MVI:N/MVA:L/MSC:L/MSI:X/MSA:X/S:P/AU:Y/R:U/V:X/RE:X/U:Amber",
+      "score": 5.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 27916,
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:H/SC:N/SI:N/SA:L/E:P/CR:M/IR:L/AR:X/MAV:X/MAC:L/MAT:X/MPR:H/MUI:X/MVC:N/MVI:N/MVA:X/MSC:N/MSI:N/MSA:H/S:X/AU:N/R:A/V:X/RE:L/U:Red",
+      "score": 3.2
+    },
+    {
+      "source": "reference-scores",
+      "line": 28913,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:N/VA:H/SC:H/SI:N/SA:L/E:U/CR:L/IR:X/AR:X/MAV:P/MAC:X/MAT:P/MPR:N/MUI:X/MVC:X/MVI:X/MVA:N/MSC:N/MSI:N/MSA:N/S:P/AU:Y/R:X/V:D/RE:L/U:Clear",
+      "score": 0.2
+    },
+    {
+      "source": "reference-scores",
+      "line": 29910,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:A/VC:N/VI:H/VA:N/SC:L/SI:H/SA:H/E:P/CR:M/IR:X/AR:L/MAV:N/MAC:H/MAT:X/MPR:N/MUI:N/MVC:N/MVI:X/MVA:L/MSC:H/MSI:L/MSA:N/S:X/AU:Y/R:A/V:D/RE:X/U:Red",
+      "score": 7.7
+    },
+    {
+      "source": "reference-scores",
+      "line": 30907,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:H/UI:P/VC:L/VI:L/VA:N/SC:H/SI:H/SA:H/E:A/CR:X/IR:H/AR:M/MAV:A/MAC:X/MAT:P/MPR:L/MUI:X/MVC:H/MVI:L/MVA:N/MSC:X/MSI:S/MSA:S/S:N/AU:Y/R:X/V:C/RE:L/U:Clear",
+      "score": 7.3
+    },
+    {
+      "source": "reference-scores",
+      "line": 31904,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:A/VC:L/VI:N/VA:L/SC:N/SI:N/SA:L/E:P/CR:H/IR:L/AR:X/MAV:A/MAC:L/MAT:X/MPR:H/MUI:A/MVC:X/MVI:X/MVA:X/MSC:L/MSI:X/MSA:S/S:X/AU:Y/R:A/V:C/RE:X/U:X",
+      "score": 4.4
+    },
+    {
+      "source": "reference-scores",
+      "line": 32901,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:A/VC:N/VI:L/VA:H/SC:H/SI:H/SA:H/E:P/CR:L/IR:L/AR:X/MAV:L/MAC:H/MAT:X/MPR:H/MUI:N/MVC:H/MVI:N/MVA:N/MSC:X/MSI:H/MSA:S/S:X/AU:X/R:X/V:D/RE:H/U:Green",
+      "score": 6.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 33898,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:N/UI:P/VC:H/VI:L/VA:L/SC:H/SI:N/SA:L/E:U/CR:M/IR:L/AR:M/MAV:X/MAC:H/MAT:P/MPR:X/MUI:X/MVC:L/MVI:L/MVA:X/MSC:X/MSI:L/MSA:S/S:X/AU:N/R:U/V:D/RE:L/U:Green",
+      "score": 2.6
+    },
+    {
+      "source": "reference-scores",
+      "line": 34895,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:L/SC:H/SI:H/SA:L/E:U/CR:X/IR:M/AR:L/MAV:N/MAC:H/MAT:N/MPR:X/MUI:P/MVC:H/MVI:X/MVA:X/MSC:H/MSI:H/MSA:H/S:X/AU:N/R:A/V:X/RE:L/U:X",
+      "score": 4.2
+    },
+    {
+      "source": "reference-scores",
+      "line": 35892,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:L/UI:A/VC:N/VI:L/VA:L/SC:H/SI:N/SA:N/E:X/CR:M/IR:X/AR:M/MAV:A/MAC:L/MAT:X/MPR:X/MUI:N/MVC:N/MVI:H/MVA:X/MSC:L/MSI:S/MSA:H",
+      "score": 8.6
+    },
+    {
+      "source": "reference-scores",
+      "line": 36889,
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:P/PR:N/UI:A/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N/E:A/CR:L/IR:X/AR:H/MAV:N/MAC:L/MAT:N/MPR:N/MUI:P/MVC:X/MVI:X/MVA:L/MSC:L/MSI:S/MSA:H",
+      "score": 8.8
+    },
+    {
+      "source": "reference-scores",
+      "line": 37886,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:N/VI:H/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:M/AR:H/MAV:L/MAC:H/MAT:N/MPR:L/MUI:P/MVC:X/MVI:N/MVA:L/MSC:H/MSI:N/MSA:N",
+      "score": 1.8
+    },
+    {
+      "source": "reference-scores",
+      "line": 38883,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:L/E:X/CR:H/IR:L/AR:H/MAV:L/MAC:H/MAT:P/MPR:N/MUI:N/MVC:H/MVI:X/MVA:H/MSC:H/MSI:N/MSA:H",
+      "score": 8.7
+    },
+    {
+      "source": "reference-scores",
+      "line": 39880,
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:N/PR:H/UI:P/VC:H/VI:H/VA:H/SC:N/SI:H/SA:H/E:U/CR:X/IR:X/AR:M/MAV:L/MAC:X/MAT:N/MPR:L/MUI:N/MVC:H/MVI:N/MVA:N/MSC:X/MSI:X/MSA:H",
+      "score": 3.5
+    },
+    {
+      "source": "reference-scores",
+      "line": 40877,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:H/UI:P/VC:N/VI:N/VA:H/SC:L/SI:N/SA:H/E:P/CR:X/IR:M/AR:X/MAV:P/MAC:H/MAT:N/MPR:N/MUI:P/MVC:L/MVI:N/MVA:L/MSC:H/MSI:L/MSA:H",
+      "score": 1.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 41874,
+      "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:A/VC:H/VI:L/VA:H/SC:L/SI:L/SA:N/E:U/CR:X/IR:M/AR:M/MAV:N/MAC:X/MAT:P/MPR:N/MUI:P/MVC:H/MVI:X/MVA:N/MSC:N/MSI:L/MSA:X",
+      "score": 2.2
+    },
+    {
+      "source": "reference-scores",
+      "line": 42871,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:P/CR:L/IR:L/AR:H/MAV:L/MAC:L/MAT:X/MPR:L/MUI:N/MVC:L/MVI:L/MVA:N/MSC:H/MSI:X/MSA:N",
+      "score": 5
+    },
+    {
+      "source": "reference-scores",
+      "line": 43868,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:N/SC:N/SI:N/SA:L/E:U/CR:M/IR:H/AR:L/MAV:A/MAC:H/MAT:P/MPR:N/MUI:N/MVC:N/MVI:H/MVA:N/MSC:X/MSI:S/MSA:H",
+      "score": 5.9
+    },
+    {
+      "source": "reference-scores",
+      "line": 44865,
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:N/PR:L/UI:N/VC:H/VI:N/VA:L/SC:N/SI:L/SA:L/E:U/CR:H/IR:X/AR:X/MAV:N/MAC:X/MAT:X/MPR:H/MUI:X/MVC:H/MVI:H/MVA:X/MSC:L/MSI:S/MSA:L",
+      "score": 7.2
+    },
+    {
+      "source": "reference-scores",
+      "line": 45862,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:A/VC:N/VI:N/VA:L/SC:L/SI:H/SA:L/E:X",
+      "score": 4.5
+    },
+    {
+      "source": "reference-scores",
+      "line": 46859,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:L/SC:H/SI:N/SA:H/E:P",
+      "score": 7.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 47856,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:H/SI:L/SA:N/E:U",
+      "score": 5.6
+    },
+    {
+      "source": "reference-scores",
+      "line": 48853,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:A/VC:N/VI:H/VA:H/SC:H/SI:N/SA:L/E:A",
+      "score": 6.9
+    },
+    {
+      "source": "reference-scores",
+      "line": 49850,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:N/SI:H/SA:H/E:A",
+      "score": 7
+    },
+    {
+      "source": "reference-scores",
+      "line": 50847,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:H/E:U",
+      "score": 1.2
+    },
+    {
+      "source": "reference-scores",
+      "line": 51844,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:L/SA:N/E:U",
+      "score": 4.9
+    },
+    {
+      "source": "reference-scores",
+      "line": 52841,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:H/UI:A/VC:N/VI:N/VA:N/SC:H/SI:H/SA:L/E:U",
+      "score": 1
+    },
+    {
+      "source": "reference-scores",
+      "line": 53838,
+      "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:L/VI:H/VA:H/SC:N/SI:N/SA:L/E:X",
+      "score": 5.9
+    },
+    {
+      "source": "reference-scores",
+      "line": 54835,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:H/UI:P/VC:L/VI:L/VA:H/SC:N/SI:L/SA:L/E:A",
+      "score": 4.4
+    },
+    {
+      "source": "reference-scores",
+      "line": 55832,
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:H/SA:H",
+      "score": 2.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 56829,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:A/VC:N/VI:L/VA:L/SC:H/SI:N/SA:N",
+      "score": 4.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 57826,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:H/UI:P/VC:L/VI:H/VA:N/SC:L/SI:L/SA:L",
+      "score": 4.3
+    },
+    {
+      "source": "reference-scores",
+      "line": 58823,
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:P/PR:H/UI:P/VC:H/VI:L/VA:H/SC:N/SI:L/SA:L",
+      "score": 4.6
+    },
+    {
+      "source": "reference-scores",
+      "line": 59820,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:H/SI:L/SA:L",
+      "score": 5.8
+    },
+    {
+      "source": "reference-scores",
+      "line": 60817,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+      "score": 8.3
+    },
+    {
+      "source": "reference-scores",
+      "line": 61814,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:L/UI:N/VC:L/VI:H/VA:L/SC:L/SI:H/SA:N",
+      "score": 7.1
+    },
+    {
+      "source": "reference-scores",
+      "line": 62811,
+      "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:H/SA:N",
+      "score": 4.6
+    },
+    {
+      "source": "reference-scores",
+      "line": 63808,
+      "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:N/VC:H/VI:N/VA:H/SC:L/SI:N/SA:H",
+      "score": 7
+    },
+    {
+      "source": "reference-scores",
+      "line": 64805,
+      "vector": "CVSS:4.0/AV:A/AC:H/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:L/SA:L",
+      "score": 5.4
+    },
+    {
+      "source": "reference-scores",
+      "line": 65802,
+      "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:H/UI:P/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N/E:A",
+      "score": 0
+    }
+  ]
+}

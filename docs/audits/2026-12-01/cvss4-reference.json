@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "sets": {
+    "macro-scores": {
+      "total": 270,
+      "valid": 270,
+      "invalid": 0,
+      "passed": 270
+    },
+    "reference-scores": {
+      "total": 66331,
+      "valid": 41270,
+      "invalid": 25061,
+      "passed": 66331
+    },
+    "reference-raw-invalid": {
+      "total": 360,
+      "valid": 0,
+      "invalid": 360,
+      "passed": 360
+    },
+    "base-threat-scores": {
+      "total": 419904,
+      "valid": 419904,
+      "invalid": 0,
+      "passed": 419904
+    }
+  },
+  "failures": [],
+  "node": "v24.22.3",
+  "source": "https://github.com/FIRSTdotorg/cvss-resources/tree/d766d0c8ab4368b67bf27dd0e411eb481f05fdbb/vectorFiles",
+  "sourceHashes": {
+    "reference-vectors": "fdcb3de3485354ff36577b41b2fcf7f8056785fb6d6bf6c6eed97e7d3bc934bf",
+    "reference-scores": "3b60f12899249bf8b48e01ff0aba451f052a836b22c6a3ffd880b7a5cc2fea4f",
+    "macro-scores": "b55926940d4fbb073a0d30a98d6983de93f4542209eee936a671713387f92213",
+    "base-threat-scores": "2695a9b8664608dbf589d48cc8f5cb3f136c7a20d180fa8a54787810c2566ba3"
+  },
+  "scorerSha256": "72260f5ee001329444790a34b185be39cb3367c9f60d1b4e09add02cfcf0d71b"
+}
