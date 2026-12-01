@@ -54,6 +54,8 @@ The builder derives the snapshot date from the export's HTTP Last-Modified heade
 
 Each OSV ID has one local metadata record for its title, publication and modification timestamps, and aliases. The package index retains the affected versions and ranges. Both come from the same export. Reading or expanding findings sends no package names or advisory IDs to an external service. Older v1 snapshots still support version matching; regenerate them to surface the optional metadata. Unavailable publication dates remain unknown.
 
+Newly built snapshots also retain OSV quantitative severity scores, including scores scoped to an affected package, alongside the legacy severity label. The browser evaluates supported scores locally; an unsupported score without a published label remains unrated. Existing v1 snapshots with severity labels remain readable.
+
 The dependency map has Tree, Packages by group and Groups views. The grouped views show direct package.json declarations. Choose Ecosystems for familiar tooling families such as ESLint, TypeScript and Storybook, or use the multilevel Louvain algorithm to find densely connected packages from observed lockfile edges. Select a group to inspect its members and the evidence behind its connections. The webpack groups example uses the original [package.json and Yarn Classic lockfile from webpack 5.91.0](https://github.com/webpack/webpack/tree/60daca54105f89eee45e118fd0bbc820730724ee) under the included MIT license.
 
 ### Keeping GitHub Pages and Sites in sync
