@@ -45,6 +45,12 @@ def build_index(archive_file, published):
                     "ranges": [{"type": r["type"], "events": r["events"]} for r in affected.get("ranges", [])],
                     "versions": affected.get("versions", []),
                 }
+                # Keep the legacy label for existing v1 clients and retain the
+                # OSV quantitative scores for clients that can evaluate them.
+                # A package-specific score applies only to that affected row.
+                scores = affected.get("severity", record.get("severity"))
+                if scores:
+                    entry["severityScores"] = scores
                 packages.setdefault(name, []).append(entry)
                 count += 1
             if count:

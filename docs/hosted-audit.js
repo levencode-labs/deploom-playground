@@ -354,7 +354,8 @@
       published: text('published'),
       modified: text('modified'),
       aliases: Array.isArray(aliases) ? aliases.filter(alias => typeof alias === 'string') : [],
-      ...LabSeverity.rating({severity: entry.severity}),
+      ...LabSeverity.rating({database_specific:{severity:typeof entry.severity==='string'?entry.severity:undefined},
+        severity:entry.severityScores ?? entry.severity}),
     };
   }
   async function checkAsync(index,rows,records,signal) {

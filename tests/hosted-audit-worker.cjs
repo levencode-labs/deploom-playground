@@ -15,7 +15,8 @@ const html='<!doctype html><meta charset="utf-8"><script>window.Lab={t:(_,en)=>e
 const scriptBytes=new Map(scripts.map(name=>[name,readFileSync(join(__dirname,'../docs',name))]));
 const now=Math.floor(Date.now()/1000);
 const document={schema:1,source:'OSV',coverage:'npm-ecosystem',ecosystem:'npm',published:now-60,expires:now+3600,
-  rows:1,packages:{pkg:[{id:'WORKER-POSITIVE',severity:'HIGH',versions:['1.0.0'],ranges:[]}]}};
+  rows:1,packages:{pkg:[{id:'WORKER-POSITIVE',severity:null,versions:['1.0.0'],ranges:[],
+    severityScores:[{type:'CVSS_V3',score:'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'}]}]}};
 const packed=gzipSync(JSON.stringify(document));
 const malformed=gzipSync(JSON.stringify({...document,rows:2}));
 
@@ -124,6 +125,8 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
     controller.abort();
     const cancelled=await pending.then(()=>false,error=>error.name==='AbortError' && abandoned[0].state===undefined);
     await LabHostedAudit.check(index,rows,findings);
+    const {level,score}=findings.get('WORKER-POSITIVE');
+    if(level!=='Critical' || score!==9.8)throw Error('The hosted reader lost the standard CVSS score');
     return {fresh:index.fresh,sameIndex,states:rows.map(row=>row.state),ids:[...findings.keys()],cancelled,transfers:window.transfers};
   });
   assert.deepEqual(await check(),{fresh:true,sameIndex:true,states:['found','empty','unknown'],ids:['WORKER-POSITIVE'],cancelled:true,transfers:2});

@@ -11,6 +11,28 @@ from build_hosted_osv import build_index, publish
 
 
 class HostedOsvBuildTest(unittest.TestCase):
+    def test_retains_standard_and_package_specific_severity_scores(self):
+        critical = [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]
+        high = [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}]
+        def affected(name, **extra):
+            return {"package": {"ecosystem": "npm", "name": name}, "versions": ["1.0.0"], **extra}
+        raw = io.BytesIO()
+        with ZipFile(raw, "w") as archive:
+            archive.writestr("GLOBAL.json", json.dumps({
+                "id": "GLOBAL", "affected": [affected("one"), affected("two")],
+                "severity": critical, "database_specific": {"severity": "CRITICAL"},
+            }))
+            archive.writestr("LOCAL.json", json.dumps({
+                "id": "LOCAL", "affected": [affected("three", severity=high), affected("four")],
+            }))
+        index = build_index(raw, 1_795_230_000)
+        self.assertEqual(index["packages"]["one"][0]["severityScores"], critical)
+        self.assertEqual(index["packages"]["two"][0]["severityScores"], critical)
+        self.assertEqual(index["packages"]["one"][0]["severity"], "CRITICAL")
+        self.assertEqual(index["packages"]["three"][0]["severityScores"], high)
+        self.assertNotIn("severityScores", index["packages"]["four"][0])
+        self.assertIsNone(index["packages"]["four"][0]["severity"])
+
     def test_single_metadata_record_for_multiple_package_ranges(self):
         raw = io.BytesIO()
         with ZipFile(raw, "w") as archive:

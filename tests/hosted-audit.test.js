@@ -111,6 +111,23 @@ test('legacy inline advisory fields stay usable; a missing publication date is n
   assert.equal(result.published,'');
 });
 
+test('hosted findings retain standard CVSS scores as well as legacy severity labels',async()=>{
+  const scores=[{type:'CVSS_V3',score:'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'}];
+  const packages={
+    scores:[{...advisory('SCORES',[{introduced:'0'}]),severity:null,severityScores:scores}],
+    both:[{...advisory('BOTH',[{introduced:'0'}]),severity:'CRITICAL',severityScores:scores}],
+    legacy:[advisory('LEGACY',[{introduced:'0'}])],
+    unsupported:[{...advisory('UNSUPPORTED',[{introduced:'0'}]),severity:null,
+      severityScores:[{type:'CVSS_V4',score:'CVSS:4.0/invalid'}]}],
+  };
+  const db=model(snapshot(packages));
+  const records=await db.run(Object.keys(packages).map(name=>row(name,'1.0.0')));
+  assert.deepEqual(['SCORES','BOTH','LEGACY','UNSUPPORTED'].map(id=>{
+    const {level,score}=records.get(id);return {level,score};
+  }),[{level:'Critical',score:9.8},{level:'Critical',score:9.8},{level:'High',score:null},{level:'Unknown',score:null}]);
+  assert.equal(db.requests.length,1);
+});
+
 test('the packed hosted export is a fixed same-origin fallback for a missing plain export',async()=>{
   const raw=snapshot({pkg:[advisory('A',[{introduced:'0'}])]}, {advisories:{A:{summary:'Title'}}});
   const calls=[];
