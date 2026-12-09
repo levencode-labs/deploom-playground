@@ -21,7 +21,7 @@ function advisoryPage(address,reply) {
     LabPackageCombo:{direct(man){return [...ctx.LabLockGraph.declarations(man,true)];},attach(input,{onSelect}){combo.choose=onSelect;return combo;}},
     fetch:async (url,options)=>{
       calls.push({url,redirect:options.redirect,body:JSON.parse(options.body)});
-      return {ok:true,status:200,json:async()=>reply};
+      return {ok:true,status:200,json:async()=>typeof reply==='function' ? reply(calls.at(-1),calls.length) : reply};
     },
   });ctx.window=ctx;
   for(const name of ['vendor/semver','lock-graph','vendor/yarn-classic','vendor/js-yaml.min','yarn-lock','registry','severity','audit-model','finding-cards','advisories']) {
@@ -88,4 +88,28 @@ test('known records are deduplicated and public queries wait for scope confirmat
   await p.submit('@public/widget','1.0.0');assert.equal(p.calls.length,0);
   p.field('public-scope').checked=true;await p.submit('@public/widget','1.0.0');
   assert.equal(p.calls[0].url,'https://api.osv.dev/v1/query');assert.equal(p.field('advisories').children.length,1);
+});
+
+test('public advisory pagination keeps distinct findings across completed pages',async()=>{
+  const p=advisoryPage('https://registry.npmjs.org/',(_,page)=>page===1
+    ? {vulns:[{id:'GHSA-first'}],next_page_token:'second'}
+    : {vulns:[{id:'GHSA-first'},{id:'GHSA-second'}]});
+  p.field('public-scope').checked=true;
+  await p.submit('@public/widget','1.0.0');
+  assert.equal(p.calls.length,2);
+  assert.equal(p.calls[1].body.page_token,'second');
+  assert.equal(p.field('advisories').children.length,2);
+});
+
+test('unique OSV continuation tokens cannot start unbounded public requests',async()=>{
+  const p=advisoryPage('https://registry.npmjs.org/',(_,page)=> {
+    // Terminate the baseline too: the regression must fail without hanging CI.
+    if(page>24)return {};
+    return {vulns:[{id:'GHSA-page-'+page}],next_page_token:'page-'+page};
+  });
+  p.field('public-scope').checked=true;
+  await p.submit('@public/widget','1.0.0');
+  assert.equal(p.calls.length,20);
+  assert.match(p.field('query-status').textContent,/unknown/i);
+  assert.match(p.field('query-status').textContent,/20 pages.*incomplete/i);
 });

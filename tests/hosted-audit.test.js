@@ -82,6 +82,23 @@ test('a stale index can retain historical findings but does not mark rows checke
   await assert.rejects(bad.api.load(signal),{name:'AbortError'});assert.equal(bad.requests.length,0);
 });
 
+test('snapshot metadata cannot extend the seven-day advisory lifetime',async()=>{
+  const packages={pkg:[advisory('A',[{introduced:'0'}])]};
+  const lifetime=7*86400;
+  for(const published of [timestamp-90,timestamp-2*lifetime]) {
+    await assert.rejects(model(snapshot(packages,{published,expires:timestamp+lifetime})).api.load(),
+      /HOSTED_SNAPSHOT/);
+  }
+  const boundary=model(snapshot(packages,{published:timestamp-lifetime+30,expires:timestamp+30}));
+  const inputs=[row('pkg','1.0.0')];
+  await boundary.run(inputs);
+  assert.equal(inputs[0].state,'found');
+  const stale=model(snapshot(packages,{published:timestamp-lifetime-30,expires:timestamp-30}));
+  await stale.run(inputs);
+  assert.equal(inputs[0].state,'unknown');
+  assert.equal(inputs[0].lookedUp,false);
+});
+
 test('hosted findings use local advisory metadata for multiple packages without another request',async()=>{
   const record=advisory('GHSA-test',[{introduced:'0'}]);
   const dates={published:'2025-01-01T10:00:00Z',modified:'2025-06-01T10:00:00Z'};

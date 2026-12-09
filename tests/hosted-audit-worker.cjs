@@ -21,6 +21,7 @@ const document={schema:1,source:'OSV',coverage:'npm-ecosystem',ecosystem:'npm',p
       severityScores:[{type:'CVSS_V4',score:'CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N'}]}]}};
 const packed=gzipSync(JSON.stringify(document));
 const malformed=gzipSync(JSON.stringify({...document,rows:3}));
+const extended=gzipSync(JSON.stringify({...document,expires:document.published+7*86400+1}));
 
 test('Chromium worker validates, cancels its stream, and retries without an incomplete index',async t=>{
   const requests=[];
@@ -48,7 +49,7 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
     }
     requests.push([scenario,path,req.method,req.headers.range]);
     if(!path.endsWith('.gz')){res.writeHead(404).end();return;}
-    const bytes=scenario==='invalid'?malformed:packed;
+    const bytes=scenario==='invalid'?malformed:scenario==='extended'?extended:packed;
     if(scenario==='raw') {
       res.writeHead(200,{'Content-Type':'application/gzip','Content-Length':bytes.length}).end(bytes);
       return;
@@ -169,9 +170,15 @@ test('Chromium worker validates, cancels its stream, and retries without an inco
     return [error,window.transfers,window.terminations];
   }),['HOSTED_SNAPSHOT',1,1]);
 
+  await page.goto(origin+'/extended/');
+  assert.deepEqual(await page.evaluate(async()=>{
+    const error=await LabHostedAudit.load().then(()=>null,error=>error.message);
+    return [error,window.transfers,window.terminations];
+  }),['HOSTED_SNAPSHOT',1,1]);
+
   await page.goto(origin+'/blocked/');
   assert.deepEqual(await check(),{fresh:true,sameIndex:true,states:['found','empty','unknown'],ids:['WORKER-POSITIVE'],cancelled:false,transfers:0});
-  for(const [scenario,count] of [['aborted',4],['raw',2],['scheduler',2],['invalid',2],['blocked',2]]) {
+  for(const [scenario,count] of [['aborted',4],['raw',2],['scheduler',2],['invalid',2],['extended',2],['blocked',2]]) {
     assert.equal(requests.filter(([key])=>key===scenario).length,count);
   }
   assert.ok(requests.every(([,path,method,range])=>method==='GET' &&

@@ -15,6 +15,7 @@
 
   const sourceTimeout=15000, loadTimeout=30000;
   const maxArchiveBytes=16*1024*1024, maxJsonBytes=128*1024*1024;
+  const maxSnapshotLifetime=7*86400;
   const sizeError=()=>Error('HOSTED_SNAPSHOT_SIZE');
   const timeoutError=()=>Error('HOSTED_SNAPSHOT_TIMEOUT');
   const expiredReason=t=>t('Срок действия снимка OSV истёк.','The OSV snapshot has expired.');
@@ -154,7 +155,8 @@
   function validate(index, timestamp) {
     if(!object(index) || index.schema!==1 || index.source!=='OSV' || index.coverage!=='npm-ecosystem' ||
       index.ecosystem!=='npm' || !seconds(index.published) || !seconds(index.expires) ||
-      index.expires<=index.published || index.published>timestamp || !Number.isSafeInteger(index.rows) ||
+      index.expires<=index.published || index.expires-index.published>maxSnapshotLifetime ||
+      index.published>timestamp || !Number.isSafeInteger(index.rows) ||
       index.rows<1 || !object(index.packages))throw Error('HOSTED_SNAPSHOT');
     let rows=0;
     for(const entries of Object.values(index.packages)) {

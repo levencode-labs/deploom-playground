@@ -1,6 +1,22 @@
 'use strict';
 (() => {
   const cvss4 = typeof module==='object' && module.exports ? require('./vendor/cvss4.js') : globalThis.LabCvss4;
+  // FIRST CVSS 3.1 section 6: all base metrics are required, order is flexible,
+  // and a metric may occur only once. Validate optional groups before scoring.
+  const values3 = {AV:'NALP',AC:'LH',PR:'NLH',UI:'NR',S:'UC',C:'HLN',I:'HLN',A:'HLN',
+    E:'XHFPU',RL:'XUWTO',RC:'XCRU',CR:'XHML',IR:'XHML',AR:'XHML',
+    MAV:'XNALP',MAC:'XLH',MPR:'XNLH',MUI:'XNR',MS:'XUC',MC:'XNLH',MI:'XNLH',MA:'XNLH'};
+  function metrics3(vector) {
+    const metrics=Object.create(null);
+    for(const part of vector.split('/').slice(1)) {
+      const match=/^([A-Z]+):([A-Z])$/.exec(part);
+      if(!match)return null;
+      const [,name,value]=match;
+      if(!Object.hasOwn(values3,name) || !values3[name].includes(value) || Object.hasOwn(metrics,name))return null;
+      metrics[name]=value;
+    }
+    return ['AV','AC','PR','UI','S','C','I','A'].every(name=>Object.hasOwn(metrics,name)) ? metrics : null;
+  }
   function rating(entry) {
     const label = String(entry.database_specific?.severity || (typeof entry.severity==='string'?entry.severity:'')).toUpperCase();
     const published = {CRITICAL:'Critical',HIGH:'High',MODERATE:'Medium',MEDIUM:'Medium',LOW:'Low',NONE:'None'}[label];
@@ -16,7 +32,8 @@
           vectors4.push({score,scoreVector:value,scoreVersion:'4.0',scoreNomenclature:cvss4.nomenclature(value)});
         }
       } else if (/^CVSS:3\.[01]\//.test(value)) {
-        const m = Object.fromEntries(value.split('/').slice(1).map(part => part.split(':')));
+        const m = metrics3(value);
+        if (!m) continue;
         const changed = m.S==='C';
         if (!changed && m.S!=='U') continue;
         const impactValue = {H:0.56,L:0.22,N:0};

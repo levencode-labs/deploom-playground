@@ -21,3 +21,28 @@ test('CVSS 4.0 findings retain the vector and metric groups used for their numer
   assert.equal(published.level,'High');assert.equal(published.score,6.3);
   assert.deepEqual(rating({severity:[{type:'CVSS_V4',score:vector+'/E:A/E:U'}]}),{level:'Unknown',score:null});
 });
+
+test('malformed CVSS 3 vectors never produce a numeric risk score',()=>{
+  for(const version of ['3.0','3.1']) {
+    const vector='CVSS:'+version+'/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H';
+    for(const invalid of [vector+'/AV:P',vector+'/E:F/E:U',vector+'/E:BOGUS',
+      vector+'/UNKNOWN:X',vector+'/C:H:extra',vector+'/',vector.replace('/AV:N','/AV:X'),
+      vector.replace('/A:H','')]) {
+      assert.deepEqual(rating({severity:[{type:'CVSS_V3',score:invalid}]}),
+        {level:'Unknown',score:null},invalid);
+      assert.deepEqual(rating({database_specific:{severity:'HIGH'},severity:[{score:invalid}]}),
+        {level:'High',score:null},'An independent published label remains available');
+    }
+  }
+});
+
+test('CVSS 3 base scoring accepts reordered metrics and valid optional metric groups',()=>{
+  // FIRST CVSS 3.1 specification, section 6: order is flexible; optional metrics
+  // are valid input while this adapter explicitly reports the base score.
+  const optional='/E:F/RL:X/RC:C/CR:H/IR:M/AR:L/MAV:X/MAC:H/MPR:L/MUI:R/MS:C/MC:N/MI:L/MA:H';
+  for(const version of ['3.0','3.1']) {
+    const vector='CVSS:'+version+'/S:U/A:H/UI:N/I:H/PR:N/C:H/AC:L/AV:N';
+    assert.deepEqual(rating({severity:[{type:'CVSS_V3',score:vector+optional}]}),
+      {level:'Critical',score:9.8});
+  }
+});
