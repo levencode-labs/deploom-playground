@@ -1,0 +1,78 @@
+{
+  "siteCommit": "341084e5cb97d61ae0a4703d51647eb9a42d26b5",
+  "sourceCommit": "e8eb1b9173ddc58f35def4266672ac8e510a2c4d",
+  "version": 20,
+  "checks": [
+    {
+      "path": "source-revision.json",
+      "status": 200,
+      "bytes": 21855,
+      "sha256": "5da4191eaa1bcd3de8b4a9127fe7b4563a3696b16414bdc071b24ad4221daede",
+      "matchesPrepared": true
+    },
+    {
+      "path": "site-files.sha256",
+      "status": 200,
+      "bytes": 8205,
+      "sha256": "da6cf8a8e7c75c72bd4b3ccb222ac619dbd8a5bd84e3463dcace051f4f680d20",
+      "matchesPrepared": true
+    },
+    {
+      "path": "severity.js",
+      "status": 200,
+      "bytes": 3873,
+      "sha256": "86ed2858a88cf2373691ed879f2589425a705046640a65e73399c25d7d164324",
+      "matchesPrepared": true
+    },
+    {
+      "path": "hosted-audit.js",
+      "status": 200,
+      "bytes": 19994,
+      "sha256": "1a5dd1bba7628bf58609f3837ba05f2f65b9bfe14b4d3443cb6e1745f44684b9",
+      "matchesPrepared": true
+    },
+    {
+      "path": "advisories.js",
+      "status": 200,
+      "bytes": 11522,
+      "sha256": "60b8ea8b547928924353afe454b2d85bd13991a8ee39feddf61d915a0cfca41b",
+      "matchesPrepared": true
+    },
+    {
+      "path": "registry.js",
+      "status": 200,
+      "bytes": 6077,
+      "sha256": "b05a77e79195edf3d8d1c26b1a1929d3ea8618e1d9b1077a5cb302aeb8482c9f",
+      "matchesPrepared": true
+    },
+    {
+      "path": "handbook-coach.js",
+      "status": 200,
+      "bytes": 172840,
+      "sha256": "6e41f6716e9f453aa7658c743de6a6cea28c022a15f6a7d04060205156941a93",
+      "matchesPrepared": true
+    },
+    {
+      "path": "plan-handoff.js",
+      "status": 200,
+      "bytes": 2887,
+      "sha256": "3daf43f72902e5eb7c4b66747e6b3cc535d4598f1e7e3151ae2ecb8b1cfe1d6d",
+      "matchesPrepared": true
+    },
+    {
+      "path": "vendor/cvss4.js",
+      "status": 200,
+      "bytes": 28340,
+      "sha256": "72260f5ee001329444790a34b185be39cb3367c9f60d1b4e09add02cfcf0d71b",
+      "matchesPrepared": true
+    },
+    {
+      "path": "audit-data/osv-npm-v1.json.gz",
+      "status": 200,
+      "bytes": 7217321,
+      "sha256": "c512e81d3965e167a4a8eaa874de3f8f05a94a05c91c7d8a89c1632eda3a32c0",
+      "matchesPrepared": true
+    }
+  ],
+  "pass": true
+}

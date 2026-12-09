@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "recordType": "bounded_live_browser_observation_summary",
+  "observedDate": "2026-12-09",
+  "siteOrigin": "https://deploom-migration-lab.beamyhorse.chatgpt.site",
+  "siteVersion": 20,
+  "siteCommit": "341084e5cb97d61ae0a4703d51647eb9a42d26b5",
+  "runtimeSourceCommit": "e8eb1b9173ddc58f35def4266672ac8e510a2c4d",
+  "browser": "Brave",
+  "method": "Interactive inspection of the live public site during the audit.",
+  "inputScope": "Bundled public demonstrations and the public package lodash@4.17.20; no user project files were used or changed.",
+  "observations": [
+    {
+      "area": "Home",
+      "observed": "The public home page loaded and its navigation was exercised."
+    },
+    {
+      "area": "Handbook",
+      "observed": "The live handbook displayed 32 lessons in six chapters."
+    },
+    {
+      "area": "Range and lock exercise",
+      "observed": "The checked lock kept version 1.2.4; disabling the lock selected 1.9.0. The original checkbox state was then restored."
+    },
+    {
+      "area": "Webpack merge plan",
+      "observed": "The public demonstration displayed a conflict involving mini-css-extract-plugin@0.9.0 and its webpack 4 peer requirement."
+    },
+    {
+      "area": "Vitest demonstration",
+      "observed": "The demonstration displayed two saved OSV records."
+    },
+    {
+      "area": "Single-package advisory lookup",
+      "package": "lodash",
+      "version": "4.17.20",
+      "consent": "Public package-name consent was accepted before the lookup.",
+      "observed": "The live lookup returned four advisory records: two HIGH and two MEDIUM."
+    }
+  ],
+  "console": {
+    "scope": "Reviewed live browser interactions",
+    "errors": [],
+    "warnings": []
+  },
+  "fullUiAcceptance": false,
+  "limitations": [
+    "This is a bounded observation summary, not a complete UI, accessibility or cross-browser acceptance run.",
+    "No exact Brave version, complete browser network trace or exhaustive page-state coverage is claimed by this receipt.",
+    "Live advisory counts describe this dated observation and may change with later OSV publications.",
+    "The Vitest demonstration uses saved OSV records; its result does not establish current complete ecosystem coverage.",
+    "These observations do not replace the pinned CI Chromium worker regression or native installation/build checks."
+  ]
+}
