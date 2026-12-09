@@ -13,6 +13,7 @@
     return base() + encodeURIComponent(name).replace(/^%40/,'@') + (version === undefined ? '' : '/' + encodeURIComponent(version));
   }
   function message(error) {
+    if (error?.message === 'OSV_PAGE_LIMIT') return t('OSV вернул больше 20 страниц. Проверка не завершена.', 'OSV returned more than 20 pages. The check is incomplete.');
     if (error?.message === 'STALE_RELEASES') return t('Срок действия каталога выпусков истёк. Для актуальных дат доступна локальная версия.', 'The release catalog has expired. Use the local edition for current release dates.');
     if (hostedAudit && error?.status===404) return t('В снимке нет этой записи. Проверьте её в локальной версии через реестр.', 'This record is missing from the snapshot. Check the registry with the local edition.');
     if (error?.message === 'METADATA' && hostedAudit) return t('Не удалось прочитать опубликованный каталог. Проверка не завершена.','The published catalog could not be read. The check is incomplete.');

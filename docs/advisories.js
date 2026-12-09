@@ -72,7 +72,7 @@
     let token;
     let pages=0;
     do {
-      if(pages++>=20)throw new Error('OSV page limit reached');
+      if(pages++>=20)throw new Error('OSV_PAGE_LIMIT');
       const query = { package: { name, ecosystem: 'npm' }, version };
       if (token) query.page_token = token;
       const data = await LabRegistry.json('https://api.osv.dev/v1/query', {

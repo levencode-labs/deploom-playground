@@ -111,4 +111,5 @@ test('unique OSV continuation tokens cannot start unbounded public requests',asy
   await p.submit('@public/widget','1.0.0');
   assert.equal(p.calls.length,20);
   assert.match(p.field('query-status').textContent,/unknown/i);
+  assert.match(p.field('query-status').textContent,/20 pages.*incomplete/i);
 });
