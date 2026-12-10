@@ -1,0 +1,50 @@
+{
+  "README.md": {
+    "bytes": 6471,
+    "sha256": "aadd2eaf66ea744e36245b649c84fbaa167a2790d10de62919c55332cf747383"
+  },
+  "all-node-tests.tap": {
+    "bytes": 11628,
+    "sha256": "527676e95c184d5508ab1f8ee83b1e1bc9d5ed0c0c98dc87f408d288e89c73f4"
+  },
+  "browser-download-failure.json": {
+    "bytes": 5225,
+    "sha256": "ee8e318d3db9c14bbb2e0232e4e11bc5d640055ab8284a39d2dcfbbb33c53e0e"
+  },
+  "browser-launch-failure.json": {
+    "bytes": 7580,
+    "sha256": "5e9c8beeb2d31d43691263891ca45b20cf8053ece2ae649b34519d87660a953d"
+  },
+  "diagnostics-first-failure.tap": {
+    "bytes": 1949,
+    "sha256": "e644f686ffe6d1a13be1dd98063a78d6444f6eb8cbb381d2a7f6747f7387fc3e"
+  },
+  "fixture-generation.log": {
+    "bytes": 45,
+    "sha256": "dc4f9dc9f88d6df7aff00577576e7ebbb7c8c55a72f3de28cac542e7da4473bf"
+  },
+  "native-first-failure.json": {
+    "bytes": 2325,
+    "sha256": "64361b16362b67194d78c46a0033dcbd1453042bf956d120e107a33481a83876"
+  },
+  "playwright-install.json": {
+    "bytes": 361,
+    "sha256": "bec49fa58df38a1200b88aacc23e83e0628ab7c2089515fd47719209009575a5"
+  },
+  "playwright-installed-lock.json": {
+    "bytes": 964,
+    "sha256": "532e8edbc40431ed16bdcec0f01c026c23dbb809c9355621a0ff785a9fb200b1"
+  },
+  "receipt.json": {
+    "bytes": 3533,
+    "sha256": "0b75571d6ae1cdbb6cd50d5279ad776fbd34b4c7e1c41b12fd8d9ede18620832"
+  },
+  "review-followup-node.tap": {
+    "bytes": 11817,
+    "sha256": "d9ec0550712a52b256e9e3731ce3c61c4593bace7b433842eb3519e8c247680c"
+  },
+  "review-followup.json": {
+    "bytes": 982,
+    "sha256": "84105edf2f359606f6f2396015d9c4f5289007cf102fd463e71597b178cc6a69"
+  }
+}

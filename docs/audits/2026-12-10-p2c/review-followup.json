@@ -1,0 +1,33 @@
+{
+  "scope": "INDEPENDENT_REVIEW_SOURCE_FOLLOWUP",
+  "baselineHead": "63c1c4c6287d6d77d10f2c4401cc263b3d15e3c8",
+  "checks": {
+    "allNodeTests": {
+      "command": "node --test tests/*.test.js",
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browserScenario": "UNEXECUTED_LOCALLY_REQUIRED_NATIVE_CI",
+    "syntax": "PASS",
+    "diffWhitespace": "PASS"
+  },
+  "files": {
+    "docs/diagnostics-model.js": {
+      "bytes": 7943,
+      "sha256": "6ab7957de3cf0e8ccabe76f7c22cfaf7e00afca3c5ae0bb3f4581ee38756458f"
+    },
+    "docs/diagnostics-view.js": {
+      "bytes": 17700,
+      "sha256": "f9174fa82fd79643243a31a5f58567be1950552c10534fc3bce8f3a1de0484ee"
+    },
+    "tests/diagnostics.test.js": {
+      "bytes": 8190,
+      "sha256": "3584638dcac08b8a1ffeb1011bb741077a9671331125e2fc7c4f0d4bb3b86a05"
+    },
+    "tests/diagnostics.cjs": {
+      "bytes": 11254,
+      "sha256": "8b23a82ef7e649333810f7b00b4ccb806f6c0037368038adc7795838c01303f6"
+    }
+  }
+}

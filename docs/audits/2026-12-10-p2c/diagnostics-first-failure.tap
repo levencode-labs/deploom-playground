@@ -1,0 +1,42 @@
+✔ all source-generated report verdicts and actions survive the display projection unchanged (6.020897ms)
+✖ signature, expiry and incomplete data remain independent without inferred trust (2.121468ms)
+✔ verified no-match, missing index and unsupported scope keep different query outcomes (1.32681ms)
+✔ failed refresh history does not replace ready local data or rewrite observed HTTP codes (0.472503ms)
+✔ legacy v1 reports and unavailable-runtime reports stay readable without inventing fields (0.347484ms)
+✔ only display fields are retained; private paths, raw URLs and arbitrary payloads are omitted (0.600956ms)
+✔ unknown future reports and malformed source structures fail closed as input errors (1.574444ms)
+✔ byte, depth, observation and prototype limits reject hostile imports before rendering (2.433989ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.59402
+
+✖ failing tests:
+
+test at tests/diagnostics.test.js:28:1
+✖ signature, expiry and incomplete data remain independent without inferred trust (2.121468ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'INTEGRITY_REJECTED'
+  - 'INVALID_SIGNATURE'
+       ^
+  
+      at TestContext.<anonymous> (/workspace/scratch/a9bdcd046eda/work/playground/tests/diagnostics.test.js:41:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INTEGRITY_REJECTED',
+    expected: 'INVALID_SIGNATURE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
