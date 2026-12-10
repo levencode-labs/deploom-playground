@@ -42,6 +42,47 @@
     };
   }
 
+  function sourceTimes(value) {
+    const result = {};
+    for (const name of ['issuedAt', 'expiresAt', 'publishedAt', 'checkedAt']) {
+      const time = value[name];
+      if (time === undefined) continue;
+      if (time === null || (typeof time === 'string' && time.length <= 128) ||
+          (Number.isSafeInteger(time) && Math.abs(time) <= 8640000000000)) result[name] = time;
+      else fail('REPORT_SOURCE_TIME_INVALID');
+    }
+    return result;
+  }
+
+  function coverage(value) {
+    if (value === undefined || value === null) return null;
+    if (!object(value)) fail('REPORT_COVERAGE_INVALID');
+    const result = {};
+    if (value.packages !== undefined) {
+      if (!Number.isSafeInteger(value.packages) || value.packages < 0) fail('REPORT_COVERAGE_INVALID');
+      result.packages = value.packages;
+    }
+    if (value.declaredManagers !== undefined) {
+      if (!Array.isArray(value.declaredManagers) || value.declaredManagers.length > 32 ||
+          !value.declaredManagers.every(item => typeof item === 'string' && item.length <= 80)) fail('REPORT_COVERAGE_INVALID');
+      result.declaredManagers = [...value.declaredManagers];
+    }
+    if (value.evidenceLevels !== undefined) {
+      if (!object(value.evidenceLevels) || Object.keys(value.evidenceLevels).length > 32) fail('REPORT_COVERAGE_INVALID');
+      result.evidenceLevels = {};
+      for (const [level, count] of Object.entries(value.evidenceLevels)) {
+        if (level.length > 80 || !Number.isSafeInteger(count) || count < 0) fail('REPORT_COVERAGE_INVALID');
+        result.evidenceLevels[level] = count;
+      }
+    }
+    for (const name of ['recipientVerification', 'nativePlatformCoverage', 'browserCoverage']) {
+      if (value[name] === undefined) continue;
+      if (typeof value[name] !== 'string' || value[name].length > 128) fail('REPORT_COVERAGE_INVALID');
+      result[name] = value[name];
+    }
+    return result;
+  }
+
   function source(name, value) {
     if (!object(value) || typeof value.status !== 'string') fail('REPORT_SOURCE_INVALID');
     const refresh = object(value.lastRefresh) ? value.lastRefresh : null;
@@ -50,6 +91,8 @@
       ...fields(value, ['status', 'reason', 'revision', 'edition', 'records', 'packages',
         'sha256', 'indexSha256', 'completeness', 'freshness', 'signatureVerified',
         'signatureStatus', 'signatureDomain', 'scope', 'authority', 'optional']),
+      ...sourceTimes(value),
+      coverage: coverage(value.coverage),
       dimensions: object(value.dimensions) ? fields(value.dimensions, axes) : null,
       diagnosis: diagnosis(value.diagnosis),
       lastRefresh: refresh ? {

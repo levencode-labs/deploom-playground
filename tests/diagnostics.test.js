@@ -21,7 +21,38 @@ test('all source-generated report verdicts and actions survive the display proje
       assert.equal(row.reason, original.sources[row.name].reason, name);
       assert.deepEqual(row.dimensions, original.sources[row.name].dimensions ?? null, name);
       assert.deepEqual(row.diagnosis, original.sources[row.name].diagnosis ?? {}, name);
+      assert.deepEqual(row.coverage, original.sources[row.name].coverage ?? null, name);
+      for (const key of ['issuedAt', 'expiresAt', 'publishedAt', 'checkedAt']) {
+        assert.equal(row[key], original.sources[row.name][key], name + '/' + key);
+      }
     }
+  }
+});
+
+test('reported window times and coverage remain exact for a generic knowledgeV4 source', () => {
+  // This renames a display source, not a claim that the v4 backend was executed.
+  const report = structuredClone(reports.signed_fresh);
+  report.sources.knowledgeV4 = report.sources.knowledgeV2;
+  delete report.sources.knowledgeV2;
+  const row = source(read(report), 'knowledgeV4');
+  assert.equal(row.issuedAt, report.sources.knowledgeV4.issuedAt);
+  assert.equal(row.expiresAt, report.sources.knowledgeV4.expiresAt);
+  assert.deepEqual(row.coverage, report.sources.knowledgeV4.coverage);
+  assert.equal(row.coverage.nativePlatformCoverage, 'NOT_INFERRED');
+  assert.equal(row.coverage.browserCoverage, 'NOT_INFERRED');
+  const original = read(reports.legacy);
+  assert.equal(source(original, 'osv').issuedAt, undefined);
+  assert.equal(source(original, 'osv').coverage, null);
+});
+
+test('source time and coverage projection accepts only bounded display field types', () => {
+  for (const [field, value] of [['issuedAt', true], ['expiresAt', {}], ['checkedAt', 8640000000001],
+    ['coverage', {packages:-1}], ['coverage', {declaredManagers:[{}]}],
+    ['coverage', {evidenceLevels:{reviewed:'many'}}], ['coverage', {browserCoverage:['all']}],
+    ['coverage', {declaredManagers:Array(33).fill('npm')}], ['coverage', {nativePlatformCoverage:true}]]) {
+    const report = structuredClone(reports.healthy);
+    report.sources.knowledgeV2[field] = value;
+    assert.throws(() => read(report), /REPORT_(SOURCE_TIME|COVERAGE)_INVALID/);
   }
 });
 

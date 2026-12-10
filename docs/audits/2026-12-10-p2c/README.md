@@ -84,3 +84,19 @@ JSON envelopes with their original byte hashes.
 в исходную Linux/Windows CI. Локальный запуск браузера заблокирован окружением,
 отказы сохранены; успешная native-проверка и публикация сайта этим документом
 не утверждаются.
+
+## Independent-review follow-up
+
+The review identified that the initial viewer omitted source timestamps and
+reported coverage. The follow-up preserves `issuedAt`, `expiresAt`, `publishedAt`
+and `checkedAt`, displaying numeric epoch seconds alongside their UTC formatting.
+It also projects bounded package counts, declared managers, evidence-level
+counts, recipient verification, native-platform coverage and browser coverage.
+`NOT_INFERRED` remains the runtime's original value; the viewer derives no
+platform/browser support. Missing fields remain explicitly unrecorded.
+
+Parity assertions cover those source-generated values, malformed field types and
+bounds. A separate generic-source-name check uses `knowledgeV4` without claiming
+that it executes a v4 verifier. The browser scenario covers these fields too.
+The follow-up Node suite passed **117 tests, 0 failures, 0 skipped**; see
+`review-followup-node.tap` and `review-followup.json` for exact file identities.

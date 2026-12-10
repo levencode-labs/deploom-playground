@@ -39,6 +39,12 @@
     return element;
   }
 
+  function reportedTime(value) {
+    // The backend's numeric timestamps are epoch seconds. Formatting does not
+    // recalculate freshness; retain the exact original number alongside UTC.
+    return typeof value === 'number' ? value + ' · ' + new Date(value * 1000).toISOString() : value;
+  }
+
   function addDiagnosis(parent, value) {
     if (value.code) parent.append(node('code', value.code));
     if (value.explanation) parent.append(node('p', value.explanation));
@@ -142,6 +148,8 @@
 
     const sources = section(label('Источники по отдельности', 'Independent sources'));
     sources.id = 'diagnostic-sources';
+    sources.append(node('p', label('Объявленные менеджеры и число записей не подтверждают поддержку платформ, браузеров или вашего приложения.',
+      'Manager declarations and record counts do not establish platform, browser or receiving-application support.'), 'hint'));
     if (!report.sources.length) sources.append(node('p', label('Источник не был проверен в этом отчёте. Следуйте следующему действию ниже.', 'No source was inspected in this report. Follow the next action below.')));
     const axisLabels = {
       signature: label('Подпись', 'Signature'), signatureScope: label('Что подписано', 'Signature scope'),
@@ -177,6 +185,29 @@
         ]));
       }
       addDiagnosis(card, source.diagnosis);
+      const times = node('div', undefined, 'diagnostic-source-times');
+      times.append(node('h4', label('Время из отчёта', 'Reported times')), facts([
+        [label('Начало подписанного окна', 'Signed window issued at'), reportedTime(source.issuedAt)],
+        [label('Окончание срока', 'Expires at'), reportedTime(source.expiresAt)],
+        [label('Опубликовано', 'Published at'), reportedTime(source.publishedAt)],
+        [label('Проверено локально', 'Checked locally at'), reportedTime(source.checkedAt)],
+      ]));
+      card.append(times);
+      const coverage = node('div', undefined, 'diagnostic-source-coverage');
+      coverage.append(node('h4', label('Заявленный охват источника', 'Reported source coverage')));
+      if (source.coverage) {
+        const c = source.coverage;
+        coverage.append(facts([
+          [label('Пакетов', 'Packages'), c.packages],
+          [label('Объявленные менеджеры', 'Declared managers'), c.declaredManagers?.join(', ') || (c.declaredManagers ? '[]' : undefined)],
+          [label('Уровни evidence: число записей', 'Evidence levels: record counts'), c.evidenceLevels ?
+            Object.entries(c.evidenceLevels).map(([level, count]) => level + ': ' + count).join('\n') || '{}' : undefined],
+          [label('Проверка получателя', 'Recipient verification'), c.recipientVerification],
+          [label('Native-платформы', 'Native platforms'), c.nativePlatformCoverage],
+          [label('Браузеры', 'Browsers'), c.browserCoverage],
+        ]));
+      } else coverage.append(node('p', absent(), 'hint'));
+      card.append(coverage);
       const identityRows = [];
       for (const [key, title] of [['revision', label('Редакция', 'Revision')], ['edition', label('Выпуск', 'Edition')],
         ['records', label('Записей', 'Records')], ['packages', label('Пакетов', 'Packages')],

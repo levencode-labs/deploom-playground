@@ -57,11 +57,32 @@ async function run() {
         for (const [axis, value] of Object.entries(original.dimensions || {})) {
           assert.equal(await card.locator('[data-dimension="' + axis + '"] dd').textContent(), value, name + '/' + axis);
         }
+        const times = await card.locator('.diagnostic-source-times').textContent();
+        for (const key of ['issuedAt', 'expiresAt', 'publishedAt', 'checkedAt']) {
+          if (original[key] !== undefined && original[key] !== null) {
+            assert.ok(times.includes(String(original[key])), name + '/' + key);
+            if (typeof original[key] === 'number') assert.ok(times.includes(new Date(original[key] * 1000).toISOString()), name + '/' + key + '/UTC');
+          }
+        }
+        const coverage = await card.locator('.diagnostic-source-coverage').textContent();
+        if (original.coverage) {
+          for (const key of ['packages', 'recipientVerification', 'nativePlatformCoverage', 'browserCoverage']) {
+            if (original.coverage[key] !== undefined) assert.ok(coverage.includes(String(original.coverage[key])), name + '/' + key);
+          }
+          for (const manager of original.coverage.declaredManagers || []) assert.ok(coverage.includes(manager));
+          for (const [level, count] of Object.entries(original.coverage.evidenceLevels || {})) assert.ok(coverage.includes(level + ': ' + count));
+        }
       }
       for (const action of report.nextActions || []) {
         assert.ok((await page.locator('#diagnostic-actions').textContent()).includes(action.action), name + '/nextAction');
       }
     }
+    const genericSource = structuredClone(reports.signed_fresh);
+    genericSource.sources.knowledgeV4 = genericSource.sources.knowledgeV2;
+    delete genericSource.sources.knowledgeV2;
+    await importReport(genericSource);
+    assert.equal(await page.locator('.diagnostic-source[data-source="knowledgeV4"] .diagnostic-status').textContent(), 'READY');
+    assert.ok((await page.locator('.diagnostic-source[data-source="knowledgeV4"] .diagnostic-source-coverage').textContent()).includes('NOT_INFERRED'));
     await importReport(reports.transport_history);
     const history = page.locator('.diagnostic-source[data-source="knowledgeV2"] .diagnostic-history');
     await history.locator('summary').click();
@@ -127,7 +148,7 @@ async function run() {
     console.log(JSON.stringify({ status: 'PASS', reports: Object.keys(reports).length,
       browser: browser.version(), playwright: require((process.env.PLAYWRIGHT_MODULE || 'playwright') + '/package.json').version,
       browserSelection: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? 'EXPLICIT_EXECUTABLE_DEV_CHECK' : 'PINNED_PLAYWRIGHT_BROWSER',
-      checks: ['source-verdict-parity', 'independent-dimensions', 'http-history', 'no-import-requests', 'no-report-storage',
+      checks: ['source-verdict-parity', 'independent-dimensions', 'reported-times-and-coverage', 'generic-source-name', 'http-history', 'no-import-requests', 'no-report-storage',
         'text-only-rendering', 'private-field-omission', 'rejected-input-clears-verdict', 'en-ru', 'mobile', 'navigation'] }));
   } finally {
     if (context) await context.close();
