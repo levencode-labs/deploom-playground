@@ -1,0 +1,7 @@
+{
+  "scope": "ORIGINAL_COMMAND_OUTPUT",
+  "originalBytes": 174,
+  "sha256": "8b137951e7f6b529809aa6a5d9a2f4e266531b9d64edc7512c55be02a4e50178",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\nadded 2 packages in 6s\n"
+}
