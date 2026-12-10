@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Диагностика DepLoom · DepLoom</title>
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="diagnostics.css">
+</head>
+<body>
+  <header data-nav></header>
+  <main>
+    <h1 data-en="DepLoom diagnostics">Диагностика DepLoom</h1>
+    <p data-en="Read the runtime, knowledge sources and next steps reported by your installed DepLoom.">Посмотрите runtime, источники знаний и следующие действия из отчёта установленного DepLoom.</p>
+    <section class="panel" aria-labelledby="diagnostics-input-title">
+      <h2 id="diagnostics-input-title" data-en="Open a local report">Открыть локальный отчёт</h2>
+      <p data-en="Export the read-only diagnostic in your terminal, then select its JSON file here.">Экспортируйте диагностику в терминале, затем выберите JSON-файл. Команда только читает локальное состояние.</p>
+      <pre class="diagnostic-command"><code>deploom diagnose --json &gt; deploom-diagnostics.json</code></pre>
+      <div class="diagnostic-inputs">
+        <label class="field"><span data-en="Diagnostic JSON (up to 128 KiB)">JSON диагностики (до 128 КиБ)</span><input id="diagnostic-file" type="file" accept=".json,application/json" aria-describedby="diagnostic-privacy diagnostic-message"></label>
+        <button id="diagnostic-clear" class="button" type="button" disabled data-en="Clear report">Очистить отчёт</button>
+      </div>
+      <p id="diagnostic-privacy" class="hint" data-en="The file is read on this device and is not uploaded or saved by this page. The viewer shows the exported verdicts; it does not verify signatures, refresh data or check the publisher.">Файл читается на этом устройстве: страница не отправляет и не сохраняет его. Здесь показаны выводы из экспорта; браузер не проверяет подписи, не обновляет данные и не обращается к издателю.</p>
+      <p id="diagnostic-message" role="status" aria-live="polite"></p>
+    </section>
+    <div id="diagnostic-report" hidden></div>
+    <section class="panel diagnostic-help">
+      <h2 data-en="Refresh explicitly when needed">Обновляйте данные явно</h2>
+      <p data-en="Follow the report’s next action. When your host policy permits a refresh, run deploom cache refresh in your terminal, then export the diagnostic again. Refresh history and the current local snapshot are separate observations.">Следуйте следующему действию из отчёта. Если политика окружения разрешает обновление, выполните deploom cache refresh в терминале и экспортируйте диагностику снова. История попытки обновления и текущее локальное состояние показаны отдельно.</p>
+      <p data-en="A diagnostic does not verify your application. Check the recommendation’s conditions and run the project’s build, tests and affected user flows.">Диагностика не проверяет приложение. Проверьте условия рекомендации, сборку, тесты и затронутые пользовательские сценарии проекта.</p>
+      <a href="plan.html" data-en="Open the upgrade planner">Открыть план обновления</a>
+    </section>
+  </main>
+  <script src="nav.js?v=p2c-diagnostics-1"></script>
+  <script src="diagnostics-model.js"></script>
+  <script src="diagnostics-view.js"></script>
+</body>
+</html>

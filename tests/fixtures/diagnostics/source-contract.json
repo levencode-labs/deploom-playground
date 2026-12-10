@@ -1,0 +1,2823 @@
+{
+  "scope": "CONTRACT_TEST_FIXTURE",
+  "runtime": "Explicit synthetic runtime stub; source cache and diagnostic functions executed offline.",
+  "legacy": "Derived by removing additive v1 diagnostic fields from the healthy contract report.",
+  "sourceRevision": "d25742a5b4bf76d3e47c138f19374c0051acd859",
+  "sourceTrackedDiffSha256": "aa519dd972d2b6ad9baceeaafb769c206cfb1e017779bb3ca133a287b6a6c254",
+  "sourceSha256": {
+    "installed_diagnostics.py": "7b1b79ab69a4f09d6caeebd6d1074447052c7a2278643f351295b9727aef432e",
+    "source_diagnostics.py": "ef5b55decf19bb2bdff3a615bde7e0c3f5ef4d1edd451b39c2d85435c7984c6a",
+    "cache_status.py": "102733646bfcdf854a8e0e62ae7218f4d33886d8debce93eb90bf7e4a1b83b2c",
+    "refresh_history.py": "2fd716f30be12162253171e0ceda23bab42d73c2d280f573bcbf09ab1f14e3f7",
+    "shared_records_v2.py": "318905ec2b6779c86fee738b6ba0cd27311fb1091d94cd0452d1bda961bdb008",
+    "test_installed_diagnostics.py": "daa0401075d5385f793aa04c0511b840fbd6dbfb2d4ab0b245c0d69514fe9749",
+    "test_source_diagnostics.py": "b9e5e24317e79eb69b2c17affd950627b114461af165ed58a3efd427410e25db",
+    "test_knowledge_freshness.py": "6208c618982236b189c5b6cd4d493eccdf8110da7fb90c9f526e7b0f73eac943"
+  },
+  "reports": {
+    "healthy": {
+      "ok": true,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "READY",
+      "cli": {
+        "version": "0.2.32",
+        "source": "CALLER_CONTEXT"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "edition": "osv-1796891549-089adc73b51eaa87",
+          "sha256": "089adc73b51eaa8726fd17010555d10889a937432b33acc41ea94696c7c6c3a6",
+          "databaseSha256": "48c0d059e154a5b441253fa6b9085dfe3220ca3e713cd824815f2bcd2cb053da",
+          "publishedAt": "2026-12-10T08:32:29+00:00",
+          "expiresAt": "2026-12-17T08:32:29+00:00",
+          "integrity": "VERIFIED_LOCAL_DIGEST",
+          "signatureVerified": null,
+          "signatureStatus": "NOT_PROVIDED_BY_OSV_FORMAT",
+          "completeness": "COMPLETE",
+          "records": 1,
+          "status": "READY",
+          "freshness": "fresh",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "fresh",
+            "completeness": "COMPLETE",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "READY",
+          "revision": 29,
+          "checkedAt": "2026-12-10T08:32:29+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "dc260ed00f64fa5501548c1b9adceea09c22d8e477a88029672f57c3ab40ab9e",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "NOT_TIME_BOUNDED",
+          "publicationFreshness": "NOT_CHECKED",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "NOT_TIME_BOUNDED",
+            "completeness": "COMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": {
+        "status": "READY",
+        "revision": 29,
+        "checkedAt": "2026-12-10T08:32:29+00:00",
+        "signatureVerified": true,
+        "authority": "ADVISORY_ONLY",
+        "sha256": "dc260ed00f64fa5501548c1b9adceea09c22d8e477a88029672f57c3ab40ab9e",
+        "signatureDomain": "DepLoom public migration records v2",
+        "freshness": "NOT_TIME_BOUNDED",
+        "publicationFreshness": "NOT_CHECKED",
+        "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "expectedRecords": 1,
+        "completeness": "COMPLETE",
+        "records": 1,
+        "coverage": {
+          "packages": 1,
+          "declaredManagers": [
+            "npm"
+          ],
+          "evidenceLevels": {
+            "NOT_DECLARED": 1
+          },
+          "recipientVerification": "REQUIRED",
+          "nativePlatformCoverage": "NOT_INFERRED",
+          "browserCoverage": "NOT_INFERRED"
+        },
+        "scope": "LOCAL_CACHE",
+        "lastRefresh": {
+          "status": "NOT_RECORDED"
+        },
+        "dimensions": {
+          "signature": "VERIFIED",
+          "freshness": "NOT_TIME_BOUNDED",
+          "completeness": "COMPLETE",
+          "scope": "ADVISORY_ONLY",
+          "matching": "NOT_REQUESTED",
+          "signatureScope": "SIGNED_INDEX",
+          "publicationSignature": "NOT_VERIFIED"
+        },
+        "diagnosis": {
+          "code": "READY",
+          "explanation": "The local source passed its applicable checks.",
+          "nextAction": "Use its declared evidence scope and verify the receiving project."
+        },
+        "schema": 2
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "READY",
+          "schema": 2
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED",
+        "authority": "OPERATIONAL_HISTORY_ONLY"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    },
+    "transport_history": {
+      "ok": true,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "READY",
+      "cli": {
+        "version": "0.2.32",
+        "source": "CALLER_CONTEXT"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "edition": "osv-1796891549-089adc73b51eaa87",
+          "sha256": "089adc73b51eaa8726fd17010555d10889a937432b33acc41ea94696c7c6c3a6",
+          "databaseSha256": "48c0d059e154a5b441253fa6b9085dfe3220ca3e713cd824815f2bcd2cb053da",
+          "publishedAt": "2026-12-10T08:32:29+00:00",
+          "expiresAt": "2026-12-17T08:32:29+00:00",
+          "integrity": "VERIFIED_LOCAL_DIGEST",
+          "signatureVerified": null,
+          "signatureStatus": "NOT_PROVIDED_BY_OSV_FORMAT",
+          "completeness": "COMPLETE",
+          "records": 1,
+          "status": "READY",
+          "freshness": "fresh",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "READY",
+            "attemptedAt": 1796891549
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "fresh",
+            "completeness": "COMPLETE",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "READY",
+            "attemptedAt": 1796891549
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "READY",
+          "revision": 29,
+          "checkedAt": "2026-12-10T08:32:29+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "dc260ed00f64fa5501548c1b9adceea09c22d8e477a88029672f57c3ab40ab9e",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "NOT_TIME_BOUNDED",
+          "publicationFreshness": "NOT_CHECKED",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "UNKNOWN",
+            "reason": "KNOWLEDGE_REFRESH_FAILED",
+            "observations": {
+              "events": [
+                {
+                  "resourceSha256": "6bbca6fa06daccec7d67ee44d98928396dc952f2a745ed5c456c3a5c406db5f2",
+                  "httpStatus": 200
+                },
+                {
+                  "resourceSha256": "71541742719e6d3ef72bf3e3df1da095be83cd7426f4da6efc0cb550e8f6713f",
+                  "httpStatus": 304
+                }
+              ],
+              "truncated": false,
+              "authority": "OPERATIONAL_HISTORY_ONLY",
+              "failure": {
+                "httpStatus": 503,
+                "category": "TRANSPORT_FAILURE",
+                "mechanism": "HTTP_ERROR"
+              }
+            },
+            "attemptedAt": 1796891549,
+            "explanation": "The refresh failed in transport; current local checks are reported separately.",
+            "nextAction": "Check the network/proxy and publisher availability, then explicitly retry cache refresh."
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "NOT_TIME_BOUNDED",
+            "completeness": "COMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "UNKNOWN",
+            "reason": "KNOWLEDGE_REFRESH_FAILED",
+            "observations": {
+              "events": [],
+              "truncated": false,
+              "authority": "OPERATIONAL_HISTORY_ONLY",
+              "failure": {
+                "category": "UNCLASSIFIED",
+                "mechanism": "UNCLASSIFIED"
+              }
+            },
+            "attemptedAt": 1796891549,
+            "explanation": "The refresh did not produce an accepted source; its mechanism remains as recorded.",
+            "nextAction": "Inspect the recorded mechanism and repeat diagnostics before an explicit retry."
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED",
+            "attemptedAt": 1796891549
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": {
+        "status": "READY",
+        "revision": 29,
+        "checkedAt": "2026-12-10T08:32:29+00:00",
+        "signatureVerified": true,
+        "authority": "ADVISORY_ONLY",
+        "sha256": "dc260ed00f64fa5501548c1b9adceea09c22d8e477a88029672f57c3ab40ab9e",
+        "signatureDomain": "DepLoom public migration records v2",
+        "freshness": "NOT_TIME_BOUNDED",
+        "publicationFreshness": "NOT_CHECKED",
+        "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "expectedRecords": 1,
+        "completeness": "COMPLETE",
+        "records": 1,
+        "coverage": {
+          "packages": 1,
+          "declaredManagers": [
+            "npm"
+          ],
+          "evidenceLevels": {
+            "NOT_DECLARED": 1
+          },
+          "recipientVerification": "REQUIRED",
+          "nativePlatformCoverage": "NOT_INFERRED",
+          "browserCoverage": "NOT_INFERRED"
+        },
+        "scope": "LOCAL_CACHE",
+        "lastRefresh": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_REFRESH_FAILED",
+          "observations": {
+            "events": [
+              {
+                "resourceSha256": "6bbca6fa06daccec7d67ee44d98928396dc952f2a745ed5c456c3a5c406db5f2",
+                "httpStatus": 200
+              },
+              {
+                "resourceSha256": "71541742719e6d3ef72bf3e3df1da095be83cd7426f4da6efc0cb550e8f6713f",
+                "httpStatus": 304
+              }
+            ],
+            "truncated": false,
+            "authority": "OPERATIONAL_HISTORY_ONLY",
+            "failure": {
+              "httpStatus": 503,
+              "category": "TRANSPORT_FAILURE",
+              "mechanism": "HTTP_ERROR"
+            }
+          },
+          "attemptedAt": 1796891549,
+          "explanation": "The refresh failed in transport; current local checks are reported separately.",
+          "nextAction": "Check the network/proxy and publisher availability, then explicitly retry cache refresh."
+        },
+        "dimensions": {
+          "signature": "VERIFIED",
+          "freshness": "NOT_TIME_BOUNDED",
+          "completeness": "COMPLETE",
+          "scope": "ADVISORY_ONLY",
+          "matching": "NOT_REQUESTED",
+          "signatureScope": "SIGNED_INDEX",
+          "publicationSignature": "NOT_VERIFIED"
+        },
+        "diagnosis": {
+          "code": "READY",
+          "explanation": "The local source passed its applicable checks.",
+          "nextAction": "Use its declared evidence scope and verify the receiving project."
+        },
+        "schema": 2
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "READY",
+          "schema": 2
+        }
+      },
+      "refreshHistory": {
+        "status": "RECORDED",
+        "schemaVersion": 1,
+        "attemptedAt": 1796891549,
+        "cacheRootsSha256": "abafe48261ab00c323cb3c921c1927a55e88667e1031d056458ea243f105c61e",
+        "authority": "OPERATIONAL_HISTORY_ONLY"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REVIEW_LAST_REFRESH_FAILURE",
+          "source": "knowledgeV2",
+          "action": "The verified local snapshot is usable; inspect the failed refresh before retrying."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    },
+    "bad_signature": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "PARTIAL",
+      "cli": {
+        "version": "0.2.32",
+        "source": "CALLER_CONTEXT"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "edition": "osv-1796891549-089adc73b51eaa87",
+          "sha256": "089adc73b51eaa8726fd17010555d10889a937432b33acc41ea94696c7c6c3a6",
+          "databaseSha256": "48c0d059e154a5b441253fa6b9085dfe3220ca3e713cd824815f2bcd2cb053da",
+          "publishedAt": "2026-12-10T08:32:29+00:00",
+          "expiresAt": "2026-12-17T08:32:29+00:00",
+          "integrity": "VERIFIED_LOCAL_DIGEST",
+          "signatureVerified": null,
+          "signatureStatus": "NOT_PROVIDED_BY_OSV_FORMAT",
+          "completeness": "COMPLETE",
+          "records": 1,
+          "status": "READY",
+          "freshness": "fresh",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "READY",
+            "attemptedAt": 1796891549
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "fresh",
+            "completeness": "COMPLETE",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "READY",
+            "attemptedAt": 1796891549
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "signatureVerified": false,
+          "indexFailure": "KNOWLEDGE_SIGNATURE_INVALID",
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SIGNATURE_INVALID",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "UNKNOWN",
+            "reason": "KNOWLEDGE_REFRESH_FAILED",
+            "observations": {
+              "events": [
+                {
+                  "resourceSha256": "6bbca6fa06daccec7d67ee44d98928396dc952f2a745ed5c456c3a5c406db5f2",
+                  "httpStatus": 200
+                },
+                {
+                  "resourceSha256": "71541742719e6d3ef72bf3e3df1da095be83cd7426f4da6efc0cb550e8f6713f",
+                  "httpStatus": 304
+                }
+              ],
+              "truncated": false,
+              "authority": "OPERATIONAL_HISTORY_ONLY",
+              "failure": {
+                "httpStatus": 503,
+                "category": "TRANSPORT_FAILURE",
+                "mechanism": "HTTP_ERROR"
+              }
+            },
+            "attemptedAt": 1796891549,
+            "explanation": "The refresh failed in transport; current local checks are reported separately.",
+            "nextAction": "Check the network/proxy and publisher availability, then explicitly retry cache refresh."
+          },
+          "dimensions": {
+            "signature": "INVALID",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "INVALID_SIGNATURE",
+            "explanation": "The signature verifier rejected this source.",
+            "nextAction": "Check the trusted publisher/key and reacquire the approved signed edition; do not bypass verification."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "UNKNOWN",
+            "reason": "KNOWLEDGE_REFRESH_FAILED",
+            "observations": {
+              "events": [],
+              "truncated": false,
+              "authority": "OPERATIONAL_HISTORY_ONLY",
+              "failure": {
+                "category": "UNCLASSIFIED",
+                "mechanism": "UNCLASSIFIED"
+              }
+            },
+            "attemptedAt": 1796891549,
+            "explanation": "The refresh did not produce an accepted source; its mechanism remains as recorded.",
+            "nextAction": "Inspect the recorded mechanism and repeat diagnostics before an explicit retry."
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED",
+            "attemptedAt": 1796891549
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": null,
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "UNKNOWN",
+          "schema": null
+        }
+      },
+      "refreshHistory": {
+        "status": "RECORDED",
+        "schemaVersion": 1,
+        "attemptedAt": 1796891549,
+        "cacheRootsSha256": "abafe48261ab00c323cb3c921c1927a55e88667e1031d056458ea243f105c61e",
+        "authority": "OPERATIONAL_HISTORY_ONLY"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV2",
+          "reason": "KNOWLEDGE_SIGNATURE_INVALID",
+          "action": "Check the trusted publisher/key and reacquire the approved signed edition; do not bypass verification."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    },
+    "signed_fresh": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "PARTIAL",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "READY",
+          "revision": 71,
+          "checkedAt": "2026-11-18T11:06:40+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "FRESH",
+          "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "FRESH",
+            "completeness": "COMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": {
+        "status": "READY",
+        "revision": 71,
+        "checkedAt": "2026-11-18T11:06:40+00:00",
+        "signatureVerified": true,
+        "authority": "ADVISORY_ONLY",
+        "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+        "signatureDomain": "DepLoom public migration records v2",
+        "freshness": "FRESH",
+        "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+        "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "expectedRecords": 1,
+        "completeness": "COMPLETE",
+        "issuedAt": 1795000000,
+        "expiresAt": 1795604800,
+        "records": 1,
+        "coverage": {
+          "packages": 1,
+          "declaredManagers": [
+            "npm"
+          ],
+          "evidenceLevels": {
+            "NOT_DECLARED": 1
+          },
+          "recipientVerification": "REQUIRED",
+          "nativePlatformCoverage": "NOT_INFERRED",
+          "browserCoverage": "NOT_INFERRED"
+        },
+        "scope": "LOCAL_CACHE",
+        "lastRefresh": {
+          "status": "NOT_RECORDED"
+        },
+        "dimensions": {
+          "signature": "VERIFIED",
+          "freshness": "FRESH",
+          "completeness": "COMPLETE",
+          "scope": "ADVISORY_ONLY",
+          "matching": "NOT_REQUESTED",
+          "signatureScope": "SIGNED_INDEX",
+          "publicationSignature": "VERIFIED"
+        },
+        "diagnosis": {
+          "code": "READY",
+          "explanation": "The local source passed its applicable checks.",
+          "nextAction": "Use its declared evidence scope and verify the receiving project."
+        },
+        "schema": 2
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "READY",
+          "schema": 2
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows.",
+      "knowledgeQuery": {
+        "ok": true,
+        "status": "found",
+        "diagnosis": {
+          "code": "MATCH_FOUND",
+          "explanation": "The verified edition contains advisory evidence for this transition.",
+          "nextAction": "Review applicability, missing observations and required project checks."
+        },
+        "snapshotSchema": 2,
+        "authority": "ADVISORY_ONLY",
+        "matchingCount": 1,
+        "requiresProjectVerification": true,
+        "snapshotSha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf"
+      }
+    },
+    "signed_expired": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "UNKNOWN",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "UNKNOWN",
+          "revision": 71,
+          "checkedAt": "2026-11-18T11:06:40+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "EXPIRED",
+          "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "reason": "KNOWLEDGE_FRESHNESS_EXPIRED",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "EXPIRED",
+            "completeness": "COMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "EXPIRED",
+            "explanation": "The authenticated publication window has expired.",
+            "nextAction": "Run deploom cache refresh explicitly, then repeat deploom diagnose."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": null,
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "UNKNOWN",
+          "schema": null
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV2",
+          "reason": "KNOWLEDGE_FRESHNESS_EXPIRED",
+          "action": "Run deploom cache refresh explicitly, then repeat deploom diagnose."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    },
+    "corrupt_shard": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "UNKNOWN",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "UNKNOWN",
+          "revision": 71,
+          "checkedAt": "2026-11-18T11:06:40+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "FRESH",
+          "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "INCOMPLETE",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "reason": "KNOWLEDGE_BOUNDED_SHARD_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "FRESH",
+            "completeness": "INCOMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "INTEGRITY_REJECTED",
+            "explanation": "The local index, shard or retained proof could not be verified.",
+            "nextAction": "Retain the failure receipt and explicitly refresh this source from its trusted publisher or mirror."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": null,
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "UNKNOWN",
+          "schema": null
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV2",
+          "reason": "KNOWLEDGE_BOUNDED_SHARD_UNAVAILABLE",
+          "action": "Retain the failure receipt and explicitly refresh this source from its trusted publisher or mirror."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    },
+    "missing_index": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "UNKNOWN",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_BOUNDED_INDEX_UNAVAILABLE",
+          "freshness": "FRESH",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "completeness": "NOT_CHECKED",
+          "publicationFreshness": "VERIFIED_RETAINED_WINDOW",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "FRESH",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "INTEGRITY_REJECTED",
+            "explanation": "The local index, shard or retained proof could not be verified.",
+            "nextAction": "Retain the failure receipt and explicitly refresh this source from its trusted publisher or mirror."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": null,
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "UNKNOWN",
+          "schema": null
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV2",
+          "reason": "KNOWLEDGE_BOUNDED_INDEX_UNAVAILABLE",
+          "action": "Retain the failure receipt and explicitly refresh this source from its trusted publisher or mirror."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows.",
+      "knowledgeQuery": {
+        "ok": false,
+        "status": "snapshot-unavailable",
+        "diagnosis": {
+          "code": "INTEGRITY_REJECTED",
+          "explanation": "The local index, shard or retained proof could not be verified.",
+          "nextAction": "Retain the failure receipt and explicitly refresh this source from its trusted publisher or mirror."
+        },
+        "snapshotSchema": null,
+        "authority": "ADVISORY_ONLY",
+        "matchingCount": 0,
+        "requiresProjectVerification": true
+      }
+    },
+    "bounded_signature_tamper": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "UNKNOWN",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "signatureVerified": false,
+          "indexFailure": "KNOWLEDGE_SIGNATURE_INVALID",
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_BOUNDED_INDEX_UNAVAILABLE",
+          "freshness": "FRESH",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "completeness": "NOT_CHECKED",
+          "publicationFreshness": "VERIFIED_RETAINED_WINDOW",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "INVALID",
+            "freshness": "FRESH",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "INVALID_SIGNATURE",
+            "explanation": "The signature verifier rejected this source.",
+            "nextAction": "Check the trusted publisher/key and reacquire the approved signed edition; do not bypass verification."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": null,
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "UNKNOWN",
+          "schema": null
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV2",
+          "reason": "KNOWLEDGE_BOUNDED_INDEX_UNAVAILABLE",
+          "action": "Check the trusted publisher/key and reacquire the approved signed edition; do not bypass verification."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    },
+    "no_match": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "PARTIAL",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "READY",
+          "revision": 71,
+          "checkedAt": "2026-11-18T11:06:40+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "FRESH",
+          "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "FRESH",
+            "completeness": "COMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": {
+        "status": "READY",
+        "revision": 71,
+        "checkedAt": "2026-11-18T11:06:40+00:00",
+        "signatureVerified": true,
+        "authority": "ADVISORY_ONLY",
+        "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+        "signatureDomain": "DepLoom public migration records v2",
+        "freshness": "FRESH",
+        "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+        "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "expectedRecords": 1,
+        "completeness": "COMPLETE",
+        "issuedAt": 1795000000,
+        "expiresAt": 1795604800,
+        "records": 1,
+        "coverage": {
+          "packages": 1,
+          "declaredManagers": [
+            "npm"
+          ],
+          "evidenceLevels": {
+            "NOT_DECLARED": 1
+          },
+          "recipientVerification": "REQUIRED",
+          "nativePlatformCoverage": "NOT_INFERRED",
+          "browserCoverage": "NOT_INFERRED"
+        },
+        "scope": "LOCAL_CACHE",
+        "lastRefresh": {
+          "status": "NOT_RECORDED"
+        },
+        "dimensions": {
+          "signature": "VERIFIED",
+          "freshness": "FRESH",
+          "completeness": "COMPLETE",
+          "scope": "ADVISORY_ONLY",
+          "matching": "NOT_REQUESTED",
+          "signatureScope": "SIGNED_INDEX",
+          "publicationSignature": "VERIFIED"
+        },
+        "diagnosis": {
+          "code": "READY",
+          "explanation": "The local source passed its applicable checks.",
+          "nextAction": "Use its declared evidence scope and verify the receiving project."
+        },
+        "schema": 2
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "READY",
+          "schema": 2
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows.",
+      "knowledgeQuery": {
+        "ok": true,
+        "status": "no-matching-record",
+        "diagnosis": {
+          "code": "VERIFIED_NO_MATCH",
+          "explanation": "The verified queried edition contains no matching record.",
+          "nextAction": "Inspect official migration guidance and verify the transition on the receiving project."
+        },
+        "snapshotSchema": 2,
+        "authority": "ADVISORY_ONLY",
+        "matchingCount": 0,
+        "requiresProjectVerification": true,
+        "snapshotSha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf"
+      }
+    },
+    "unsupported_scope": {
+      "ok": false,
+      "schemaVersion": 1,
+      "diagnosticVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "PARTIAL",
+      "cli": {
+        "version": null,
+        "source": "NOT_OBSERVED"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "installOrigin": {
+          "kind": "LOCAL_WHEEL",
+          "assurance": "INSTALLER_METADATA_ONLY",
+          "publication": "NOT_CHECKED"
+        },
+        "sourceIdentity": {
+          "revision": null,
+          "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "assurance": "CONTRACT_TEST_FIXTURE",
+          "publication": "NOT_CHECKED"
+        },
+        "skill": {
+          "status": "NOT_OBSERVED",
+          "loadedByClient": "NOT_OBSERVED"
+        },
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_PROVIDED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "NPM_OSV",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "NOT_PROVIDED",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "knowledgeV2": {
+          "status": "READY",
+          "revision": 71,
+          "checkedAt": "2026-11-18T11:06:40+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "FRESH",
+          "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "issuedAt": 1795000000,
+          "expiresAt": 1795604800,
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "VERIFIED",
+            "freshness": "FRESH",
+            "completeness": "COMPLETE",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "VERIFIED"
+          },
+          "diagnosis": {
+            "code": "READY",
+            "explanation": "The local source passed its applicable checks.",
+            "nextAction": "Use its declared evidence scope and verify the receiving project."
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_INDEX",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          },
+          "dimensions": {
+            "signature": "NOT_OBSERVED",
+            "freshness": "NOT_OBSERVED",
+            "completeness": "NOT_CHECKED",
+            "scope": "ADVISORY_ONLY",
+            "matching": "NOT_REQUESTED",
+            "signatureScope": "SIGNED_CORPUS",
+            "publicationSignature": "NOT_VERIFIED"
+          },
+          "diagnosis": {
+            "code": "MISSING_DATA",
+            "explanation": "A usable local snapshot is missing.",
+            "nextAction": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": {
+        "status": "READY",
+        "revision": 71,
+        "checkedAt": "2026-11-18T11:06:40+00:00",
+        "signatureVerified": true,
+        "authority": "ADVISORY_ONLY",
+        "sha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf",
+        "signatureDomain": "DepLoom public migration records v2",
+        "freshness": "FRESH",
+        "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+        "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "expectedRecords": 1,
+        "completeness": "COMPLETE",
+        "issuedAt": 1795000000,
+        "expiresAt": 1795604800,
+        "records": 1,
+        "coverage": {
+          "packages": 1,
+          "declaredManagers": [
+            "npm"
+          ],
+          "evidenceLevels": {
+            "NOT_DECLARED": 1
+          },
+          "recipientVerification": "REQUIRED",
+          "nativePlatformCoverage": "NOT_INFERRED",
+          "browserCoverage": "NOT_INFERRED"
+        },
+        "scope": "LOCAL_CACHE",
+        "lastRefresh": {
+          "status": "NOT_RECORDED"
+        },
+        "dimensions": {
+          "signature": "VERIFIED",
+          "freshness": "FRESH",
+          "completeness": "COMPLETE",
+          "scope": "ADVISORY_ONLY",
+          "matching": "NOT_REQUESTED",
+          "signatureScope": "SIGNED_INDEX",
+          "publicationSignature": "VERIFIED"
+        },
+        "diagnosis": {
+          "code": "READY",
+          "explanation": "The local source passed its applicable checks.",
+          "nextAction": "Use its declared evidence scope and verify the receiving project."
+        },
+        "schema": 2
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "READY",
+          "schema": 2
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "osv",
+          "reason": "OSV_DIRECTORY_NOT_CONFIGURED",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows.",
+      "knowledgeQuery": {
+        "ok": false,
+        "status": "skipped-private-scope",
+        "diagnosis": {
+          "code": "UNSUPPORTED_SCOPE",
+          "explanation": "This source does not cover the requested scope.",
+          "nextAction": "Select a supported scope or obtain evidence for the requested environment."
+        },
+        "snapshotSchema": 2,
+        "authority": "ADVISORY_ONLY",
+        "matchingCount": 0,
+        "requiresProjectVerification": true,
+        "snapshotSha256": "82eadba9975c700c2b8cf54f300a6fda626d8010e30c7b829065afc269c535bf"
+      }
+    },
+    "legacy": {
+      "ok": true,
+      "schemaVersion": 1,
+      "kind": "installed-state",
+      "authority": "DIAGNOSTIC_ONLY",
+      "readOnly": true,
+      "status": "READY",
+      "cli": {
+        "version": "0.2.32",
+        "source": "CALLER_CONTEXT"
+      },
+      "runtime": {
+        "status": "READY",
+        "loadingSource": "INSTALLED_WHEEL",
+        "mcpVersion": "0.2.35",
+        "coreVersion": "0.1.23",
+        "coreRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reasons": [],
+        "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+        "installedWheel": true,
+        "pythonVersion": "3.12.16",
+        "expectedPins": {
+          "mcp": "NOT_SUPPLIED",
+          "core": "NOT_SUPPLIED"
+        }
+      },
+      "sources": {
+        "osv": {
+          "edition": "osv-1796891549-089adc73b51eaa87",
+          "sha256": "089adc73b51eaa8726fd17010555d10889a937432b33acc41ea94696c7c6c3a6",
+          "databaseSha256": "48c0d059e154a5b441253fa6b9085dfe3220ca3e713cd824815f2bcd2cb053da",
+          "publishedAt": "2026-12-10T08:32:29+00:00",
+          "expiresAt": "2026-12-17T08:32:29+00:00",
+          "integrity": "VERIFIED_LOCAL_DIGEST",
+          "signatureVerified": null,
+          "signatureStatus": "NOT_PROVIDED_BY_OSV_FORMAT",
+          "completeness": "COMPLETE",
+          "records": 1,
+          "status": "READY",
+          "freshness": "fresh",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          }
+        },
+        "knowledgeV3": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          }
+        },
+        "knowledgeV2": {
+          "status": "READY",
+          "revision": 29,
+          "checkedAt": "2026-12-10T08:32:29+00:00",
+          "signatureVerified": true,
+          "authority": "ADVISORY_ONLY",
+          "sha256": "dc260ed00f64fa5501548c1b9adceea09c22d8e477a88029672f57c3ab40ab9e",
+          "signatureDomain": "DepLoom public migration records v2",
+          "freshness": "NOT_TIME_BOUNDED",
+          "publicationFreshness": "NOT_CHECKED",
+          "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expectedRecords": 1,
+          "completeness": "COMPLETE",
+          "records": 1,
+          "coverage": {
+            "packages": 1,
+            "declaredManagers": [
+              "npm"
+            ],
+            "evidenceLevels": {
+              "NOT_DECLARED": 1
+            },
+            "recipientVerification": "REQUIRED",
+            "nativePlatformCoverage": "NOT_INFERRED",
+            "browserCoverage": "NOT_INFERRED"
+          },
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          }
+        },
+        "knowledgeV1": {
+          "status": "UNKNOWN",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          }
+        },
+        "privateKnowledge": {
+          "status": "NOT_CONFIGURED",
+          "reason": "PRIVATE_SNAPSHOT_NOT_CONFIGURED",
+          "optional": true,
+          "scope": "LOCAL_CACHE",
+          "lastRefresh": {
+            "status": "NOT_RECORDED"
+          }
+        }
+      },
+      "selectedKnowledgeSnapshot": {
+        "status": "READY",
+        "revision": 29,
+        "checkedAt": "2026-12-10T08:32:29+00:00",
+        "signatureVerified": true,
+        "authority": "ADVISORY_ONLY",
+        "sha256": "dc260ed00f64fa5501548c1b9adceea09c22d8e477a88029672f57c3ab40ab9e",
+        "signatureDomain": "DepLoom public migration records v2",
+        "freshness": "NOT_TIME_BOUNDED",
+        "publicationFreshness": "NOT_CHECKED",
+        "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "expectedRecords": 1,
+        "completeness": "COMPLETE",
+        "records": 1,
+        "coverage": {
+          "packages": 1,
+          "declaredManagers": [
+            "npm"
+          ],
+          "evidenceLevels": {
+            "NOT_DECLARED": 1
+          },
+          "recipientVerification": "REQUIRED",
+          "nativePlatformCoverage": "NOT_INFERRED",
+          "browserCoverage": "NOT_INFERRED"
+        },
+        "scope": "LOCAL_CACHE",
+        "lastRefresh": {
+          "status": "NOT_RECORDED"
+        },
+        "dimensions": {
+          "signature": "VERIFIED",
+          "freshness": "NOT_TIME_BOUNDED",
+          "completeness": "COMPLETE",
+          "scope": "ADVISORY_ONLY",
+          "matching": "NOT_REQUESTED",
+          "signatureScope": "SIGNED_INDEX",
+          "publicationSignature": "NOT_VERIFIED"
+        },
+        "diagnosis": {
+          "code": "READY",
+          "explanation": "The local source passed its applicable checks.",
+          "nextAction": "Use its declared evidence scope and verify the receiving project."
+        },
+        "schema": 2
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false,
+        "privateSnapshot": "NOT_CONFIGURED"
+      },
+      "knowledgeStates": {
+        "prepared": {
+          "status": "NOT_OBSERVED"
+        },
+        "published": {
+          "status": "NOT_CHECKED",
+          "reason": "LOCAL_READ_ONLY_DIAGNOSTIC"
+        },
+        "local": {
+          "status": "READY",
+          "schema": 2
+        }
+      },
+      "refreshHistory": {
+        "status": "NOT_RECORDED",
+        "authority": "OPERATIONAL_HISTORY_ONLY"
+      },
+      "nextActions": [
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV3",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        },
+        {
+          "code": "REFRESH_SOURCE_EXPLICITLY",
+          "source": "knowledgeV1",
+          "reason": "KNOWLEDGE_SNAPSHOT_UNAVAILABLE",
+          "action": "Run an explicit cache refresh or import the approved offline mirror, then repeat diagnostics."
+        }
+      ],
+      "requiresProjectVerification": true,
+      "projectCheck": "Check recommendation conditions and run the recipient project's existing build, tests and affected user flows."
+    }
+  }
+}
