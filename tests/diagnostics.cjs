@@ -140,9 +140,12 @@ async function run() {
     await nav.locator('summary').filter({ hasText: /^Tools$/ }).click();
     assert.equal(await nav.getByRole('link', { name: 'DepLoom diagnostics', exact: true }).getAttribute('aria-current'), 'page');
     await nav.getByRole('link', { name: 'Overview', exact: true }).click();
-    const link = page.locator('main a[href*="diagnostics.html"]');
+    await page.waitForURL(url => url.pathname.endsWith('/index.html') && url.searchParams.get('lang') === 'en');
+    const link = page.getByRole('link', { name: 'Read a local DepLoom diagnostic', exact: true });
+    await link.waitFor();
     assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'), 'en');
     await link.click();
+    await page.waitForURL(url => url.pathname.endsWith('/diagnostics.html') && url.searchParams.get('lang') === 'en');
     await page.locator('#diagnostic-file').waitFor();
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ status: 'PASS', reports: Object.keys(reports).length,

@@ -23,6 +23,10 @@
     "bytes": 45,
     "sha256": "dc4f9dc9f88d6df7aff00577576e7ebbb7c8c55a72f3de28cac542e7da4473bf"
   },
+  "native-first-failure.json": {
+    "bytes": 2325,
+    "sha256": "64361b16362b67194d78c46a0033dcbd1453042bf956d120e107a33481a83876"
+  },
   "playwright-install.json": {
     "bytes": 361,
     "sha256": "bec49fa58df38a1200b88aacc23e83e0628ab7c2089515fd47719209009575a5"

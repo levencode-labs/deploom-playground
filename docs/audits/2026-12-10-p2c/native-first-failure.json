@@ -1,0 +1,20 @@
+{
+  "run": 48506137581,
+  "head": "63c1c4c6287d6d77d10f2c4401cc263b3d15e3c8",
+  "jobs": [
+    {
+      "id": 149012385210,
+      "source": "https://github.com/levencode-labs/deploom-playground/actions/runs/48506137581/job/149012385210",
+      "firstFailureExcerpt": "2026-12-10T08:36:28.8028653Z ✔ tests/cohorts.cjs (2845.759487ms)\n2026-12-10T08:36:31.3658169Z TypeError: Invalid URL\n2026-12-10T08:36:31.3658575Z     at new URL (node:internal/url:895:25)\n2026-12-10T08:36:31.3659521Z     at run (/home/runner/work/deploom-playground/deploom-playground/tests/diagnostics.cjs:123:18) {\n2026-12-10T08:36:31.3660049Z   code: 'ERR_INVALID_URL',\n2026-12-10T08:36:31.3660284Z   input: 'diagnostics.html'\n2026-12-10T08:36:31.3660432Z }\n2026-12-10T08:36:31.3822240Z ✖ tests/diagnostics.cjs (2579.168608ms)\n2026-12-10T08:36:32.0951550Z ✔ the hosted project audit publishes expired checks as unknown after the release catalog barrier (464.812795ms)",
+      "scope": "ORIGINAL_NATIVE_FAILURE_EXCERPT"
+    },
+    {
+      "id": 149012385591,
+      "source": "https://github.com/levencode-labs/deploom-playground/actions/runs/48506137581/job/149012385591",
+      "firstFailureExcerpt": "2026-12-10T08:37:28.2089969Z ✔ tests\\cohorts.cjs (3034.6049ms)\r\n2026-12-10T08:37:31.4383990Z TypeError: Invalid URL\r\n2026-12-10T08:37:31.4387277Z     at new URL (node:internal/url:895:25)\r\n2026-12-10T08:37:31.4388871Z     at run (D:\\a\\deploom-playground\\deploom-playground\\tests\\diagnostics.cjs:123:18) {\r\n2026-12-10T08:37:31.4389434Z   code: 'ERR_INVALID_URL',\r\n2026-12-10T08:37:31.4389711Z   input: 'diagnostics.html'\r\n2026-12-10T08:37:31.4389962Z }\r\n2026-12-10T08:37:31.4566507Z ✖ tests\\diagnostics.cjs (3247.3877ms)\r\n2026-12-10T08:37:32.4629043Z ✔ the hosted project audit publishes expired checks as unknown after the release catalog barrier (665.1236ms)\r",
+      "scope": "ORIGINAL_NATIVE_FAILURE_EXCERPT"
+    }
+  ],
+  "reason": "Browser navigation assertion sampled the relative href before the shared language-localization script ran. Both platforms reached the same final navigation assertion.",
+  "correction": "Wait for the exact localized overview URL and translated link, then still require an absolute English target and verify the destination after click. No assertion or matrix row removed."
+}
