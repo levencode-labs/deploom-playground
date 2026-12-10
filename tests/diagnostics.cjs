@@ -116,6 +116,7 @@ async function run() {
     await page.getByRole('combobox', { name: 'Language' }).waitFor();
     assert.equal(await page.locator('#diagnostic-report').textContent(), '', 'Navigation must not retain an imported report');
     const nav = page.locator('header nav');
+    await nav.locator('summary').filter({ hasText: /^Tools$/ }).click();
     assert.equal(await nav.getByRole('link', { name: 'DepLoom diagnostics', exact: true }).getAttribute('aria-current'), 'page');
     await nav.getByRole('link', { name: 'Overview', exact: true }).click();
     const link = page.locator('main a[href*="diagnostics.html"]');
