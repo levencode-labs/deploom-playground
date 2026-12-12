@@ -7,6 +7,19 @@ const model = require('../docs/diagnostics-model.js');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/diagnostics/source-contract.json'), 'utf8'));
 const reports = fixture.reports;
 const read = value => model.parse(JSON.stringify(value));
+
+test('preserves local comparison without promoting the publisher or copying private fields', () => {
+  const sample = structuredClone(Object.values(reports)[0]);
+  sample.knowledgeStates = {published:{status:'NOT_CHECKED'}, comparison:{
+    referenceRevision:108, status:'BEHIND', typedReader:'READER_UPGRADE_REQUIRED', revisionGap:16, privatePath:'secret',
+  }};
+  const result = read(sample);
+  assert.deepEqual(result.comparison, {referenceRevision:108, status:'BEHIND',
+    typedReader:'READER_UPGRADE_REQUIRED', revisionGap:16});
+  assert.equal(result.knowledgeStates.published.status, 'NOT_CHECKED');
+  delete sample.knowledgeStates.comparison;
+  assert.deepEqual(read(sample).comparison, {});
+});
 const source = (report, name = 'knowledgeV2') => report.sources.find(row => row.name === name);
 
 test('all source-generated report verdicts and actions survive the display projection unchanged', () => {
@@ -86,7 +99,10 @@ test('verified no-match, missing index and unsupported scope keep different quer
 });
 
 test('failed refresh history does not replace ready local data or rewrite observed HTTP codes', () => {
-  const ready = source(read(reports.transport_history));
+  const report = structuredClone(reports.transport_history);
+  report.sources.knowledgeV2.lastRefresh.observations.total = 244;
+  const ready = source(read(report));
+  assert.equal(ready.lastRefresh.observations.total, 244);
   assert.equal(ready.status, 'READY');
   assert.equal(ready.lastRefresh.status, 'UNKNOWN');
   assert.deepEqual(ready.lastRefresh.observations.events.map(event => event.httpStatus), [200, 304]);

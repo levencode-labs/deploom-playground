@@ -72,6 +72,9 @@
     const observed = value.observations;
     if (observed) {
       details.append(node('p', label('Назначение истории: ', 'History authority: ') + (observed.authority ?? absent()), 'hint'));
+      if (Number.isSafeInteger(observed.total) && observed.total >= observed.events.length) {
+        details.append(node('p', label('Показано событий ', 'Events shown ') + observed.events.length + ' / ' + observed.total, 'hint'));
+      }
       if (observed.failure) {
         details.append(facts([
           [label('Категория ошибки', 'Failure category'), observed.failure.category],
@@ -104,6 +107,10 @@
       [label('Формат', 'Format'), 'schema ' + report.schemaVersion + ' · diagnostic ' + (report.diagnosticVersion ?? label('прежний', 'legacy'))],
       [label('Назначение', 'Authority'), report.authority],
       [label('Локальные знания', 'Local knowledge'), report.knowledgeStates.local.status],
+      [label('Контрольная ревизия', 'Rollout baseline'), report.comparison.referenceRevision === undefined ?
+        absent() : 'r' + report.comparison.referenceRevision + ' · ' + (report.comparison.status ?? absent())],
+      [label('Отставание в ревизиях', 'Revision gap'), report.comparison.revisionGap ?? absent()],
+      [label('Поддержка условий v4', 'Typed reader'), report.comparison.typedReader ?? absent()],
       [label('Подготовленные знания', 'Prepared knowledge'), report.knowledgeStates.prepared.status],
       [label('Публикация издателя', 'Publisher edition'), report.knowledgeStates.published.status],
       [label('Выбранный snapshot', 'Selected snapshot'), report.selectedKnowledgeSnapshot.schema === undefined ? absent() :
