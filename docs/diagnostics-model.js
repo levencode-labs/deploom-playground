@@ -36,7 +36,7 @@
     if (value.events !== undefined && (!Array.isArray(value.events) || value.events.length > 8)) fail('REPORT_OBSERVATION_LIMIT');
     const names = ['resourceSha256', 'httpStatus', 'category', 'mechanism'];
     return {
-      ...fields(value, ['authority', 'truncated']),
+      ...fields(value, ['authority', 'truncated', 'total']),
       events: (value.events || []).map(event => fields(event, names)),
       failure: object(value.failure) ? fields(value.failure, names) : null,
     };
@@ -135,6 +135,8 @@
       sources: Object.entries(report.sources).map(([name, value]) => source(name, value)),
       knowledgeStates: Object.fromEntries(['local', 'prepared', 'published'].map(name =>
         [name, fields(report.knowledgeStates?.[name], ['status', 'reason', 'schema'])])),
+      comparison: fields(report.knowledgeStates?.comparison,
+        ['referenceRevision', 'status', 'typedReader', 'revisionGap']),
       selectedKnowledgeSnapshot: fields(report.selectedKnowledgeSnapshot, ['schema', 'revision', 'edition', 'status', 'sha256']),
       knowledgePolicy: fields(report.knowledgePolicy, ['cachedKnowledgeEnabled', 'mirrorOnly', 'privateSnapshot']),
       knowledgeQuery: object(query) ? {
