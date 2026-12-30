@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Сравнение миграций · DepLoom</title>
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="trials.css">
+</head>
+<body>
+  <header data-nav></header>
+  <main class="trials">
+    <div class="trial-label">TypeScript</div>
+    <h1 data-en="Compare migrations">Сравнение миграций</h1>
+    <p class="lead" data-en="See what changes in the lockfile and which compiler errors remain after each update.">Сравните изменения в lock-файле и ошибки компилятора, которые останутся после каждого обновления.</p>
+    <div class="trial-controls">
+      <button id="open" class="button" type="button" data-en="Open JSON files">Открыть JSON</button>
+      <input id="files" type="file" accept=".json,application/json" multiple hidden>
+      <div class="switch" role="group" aria-labelledby="sample-label">
+        <span id="sample-label" data-en="Examples">Примеры</span>
+        <button id="complete" type="button" data-en="All checks">Все замеры</button>
+        <button id="partial" type="button" data-en="Missing check">Без замера</button>
+      </div>
+      <button type="button" id="clear" data-en="Clear">Очистить</button>
+    </div>
+    <details class="instructions">
+      <summary data-en="Which files do I need?">Как подготовить свои файлы?</summary>
+      <p data-en="Run deploom-workspace replan with --compare-typescript and the same tsconfig for each option. Review each verify-trial request separately. Save its full JSON output, including stopped builds.">Выполните deploom-workspace replan с --compare-typescript и одним tsconfig для всех вариантов. Отдельно проверьте каждый запрос verify-trial. Сохраните полные JSON-отчёты, включая неудачные сборки.</p>
+      <p data-en="Repeat replan with --typecheck-result FILE for each measurement. Select that single replan JSON and optionally up to eight matching verify-trial reports together. Each file must fit in 4 MiB, the set in 16 MiB.">Повторите replan с --typecheck-result FILE для каждого замера. Выберите один итоговый JSON replan. Вместе с ним можно открыть до восьми соответствующих отчётов verify-trial. Лимит на файл 4 МиБ, на весь набор 16 МиБ.</p>
+      <p data-en="Files stay on this device. The viewer does not save reports, verify their authenticity, run code or apply updates.">Файлы остаются на устройстве. Страница не сохраняет отчёты, не проверяет их подлинность, не запускает код и не применяет обновления.</p>
+    </details>
+    <div id="message" role="status" aria-live="polite"></div>
+    <section id="result" aria-labelledby="verdict" hidden>
+      <div class="decision">
+        <div class="provenance"><span id="origin"></span><span id="progress"></span></div>
+        <h2 id="verdict"></h2>
+        <p id="reason"></p>
+      </div>
+      <div id="alternatives"></div>
+      <p id="limits" class="hint"></p>
+      <p class="hint" data-en="Reports are advisory. A clean compile cannot establish compatibility. Check the original goal, security and application tests separately.">Отчёты служат ориентиром. Успешная компиляция не гарантирует совместимость. Отдельно проверьте исходную цель, безопасность и тесты приложения.</p>
+    </section>
+  </main>
+  <script src="nav.js"></script>
+  <script src="trials-model.js"></script>
+  <script src="trials-view.js"></script>
+</body>
+</html>

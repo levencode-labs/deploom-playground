@@ -1,0 +1,44 @@
+main.trials { max-width: 67rem; }
+.trials h1 { margin: .25rem 0 .6rem; font-size: clamp(2rem,4.6vw,3rem); }
+.trial-label, .provenance { font-size: .79rem; letter-spacing: .07em; font-weight: 750; text-transform: uppercase; }
+.trial-label { color: #15559b; }
+.trials .lead { color: var(--muted); font-size: 1.07rem; max-width: 65ch; margin: 0 0 1.25rem; }
+.trial-controls, .switch, .provenance, .trial-heading, .trial-target { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.trial-controls button { border-radius: .55rem; border: 1px solid var(--line); background: white; color: var(--accent); min-height: 2.8rem; padding: .5rem .85rem; font-weight: 650; }
+.trial-controls #open { background: #1658a3; color: white; border-color: #1658a3; }
+.trial-controls button[aria-pressed=true] { border-color: #4277bc; background: #dceaff; color: #103f78; }
+.trial-controls button:hover { box-shadow: inset 0 0 0 2px #709fd6; }
+.trial-controls #clear { margin-left: auto; border-color: transparent; background: transparent; }
+.switch { gap: .35rem; }
+#sample-label { color: var(--muted); margin: 0 .3rem 0 .8rem; }
+.trials summary { color: var(--accent); font-weight: 600; padding-block: .6rem; }
+.instructions { margin: .2rem 0 .8rem; }
+.instructions p, .trial-card p { margin: .4rem 0; color: var(--muted); }
+#message:not(:empty) { background: white; border-left: .3rem solid #b46b00; padding: 1rem; }
+.decision { background: #112e54; color: white; border-radius: 1rem; padding: clamp(1rem,3vw,1.55rem); }
+.provenance, .trial-heading, .trial-target { justify-content: space-between; }
+.provenance { color: #b7d8ff; }
+#progress { font-variant-numeric: tabular-nums; }
+.decision h2 { color: white; margin: .85rem 0 .5rem; font-size: clamp(1.35rem,3.8vw,2rem); }
+.decision p { color: #e0eeff; margin: 0; }
+#alternatives { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap: 1rem; margin: 1rem 0; }
+.trial-card { min-width: 0; border-radius: 1rem; background: #fff; padding: clamp(1rem,2.4vw,1.4rem); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.trial-card.preferred { border-color: #22816e; box-shadow: inset 0 .2rem #22816e; }
+.trial-heading { margin-bottom: .95rem; }
+.trial-heading h3 { margin: 0; font-size: 1.18rem; }
+.trial-heading span { font-size: .8rem; background: #eef4fc; color: #2e537d; padding: .22rem .6rem; border-radius: 1rem; font-weight: bold; }
+.preferred .trial-heading span { background: #daf6ed; color: #096553; }
+.trial-card code { display: block; font-size: .94rem; white-space: normal; color: #244e7a; }
+.trial-card dl { margin: 1rem 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem .5rem; border-top: 1px solid #dfe7ef; padding: 1rem 0 .25rem; }
+.trial-card dl div { display: flex; flex-direction: column-reverse; justify-content: end; }
+.trial-card dt { font-size: .86rem; line-height: 1.3; color: var(--muted); }
+.trial-card dd { margin: 0; font-size: 1.6rem; line-height: 1.35; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 44rem) {
+  .trials .lead { font-size: .96rem; margin-bottom: .9rem; }
+  .switch { order: 2; width: 100%; }
+  #sample-label { margin: 0 auto 0 0; }
+  .trial-controls button { padding: .45rem .65rem; }
+  .trial-controls, .switch { font-size: .9rem; }
+  .provenance { font-size: .72rem; }
+  .trial-card dt { font-size: .8rem; }
+}
