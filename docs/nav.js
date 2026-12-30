@@ -49,6 +49,7 @@
       ['advisories.html', t('Аудит пакета','Package audit')],
       ['plan.html', t('План обновления','Upgrade plan')],
       ['compare.html', t('Сравнить lock-файлы','Compare lockfiles')],
+      ['trials.html', t('Сравнить миграции','Compare migrations')],
       ['diagnostics.html', t('Диагностика DepLoom','DepLoom diagnostics')],
     ]],
     [t('Визуализации','Visualizations'), [
@@ -145,7 +146,7 @@
   bar.append(skip, brand, nav, language);
   window.Lab = { page, lang, t, urlFor, setExampleState };
   document.querySelector('[data-nav]').append(bar);
-  if (!['handbook.html', 'diagnostics.html'].includes(page)) {
+  if (!['handbook.html', 'diagnostics.html', 'trials.html'].includes(page)) {
     const projectScript = document.createElement('script');
     projectScript.src = 'project.js';
     document.head.append(projectScript);
